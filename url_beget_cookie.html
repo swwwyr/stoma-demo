@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДентаПлюс — Современная стоматологическая клиника</title>
+    <!-- Подключение шрифтов: Manrope для заголовков и Inter для основного текста (чистая медицинская типографика) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        clinic: {
+                            bg: '#FAF9F6',        // Теплый светлый фон, снимающий «больничную» тревожность
+                            surface: '#FFFFFF',   // Чистый белый для карточек
+                            teal: '#0F6E6E',      // Глубокий доверительный изумрудно-бирюзовый
+                            tealLight: '#E8F3F3', // Мягкий акцентный фон
+                            tealDark: '#0A4F4F',  // Темный акцент для hover-состояний
+                            slate: '#1E293B',     // Основной цвет текста (мягче черного)
+                            muted: '#64748B',     // Второстепенный текст
+                            border: '#E2E8F0',    // Деликатные разделители
+                            warm: '#F3EFEA',      // Теплый бежевый для акцентных блоков
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(15, 110, 110, 0.08)',
+                        'card': '0 4px 20px -2px rgba(30, 41, 59, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Базовые стили и плавные анимации появления */
+        body {
+            background-color: #FAF9F6;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+
+        /* Анимация появления элементов при скролле (IntersectionObserver) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Задержки для каскадного появления карточек */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Стилизация скроллбара в окне чата */
+        .chat-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+        }
+
+        /* Анимация точек "печатает..." */
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+            40% { transform: translateY(-4px); opacity: 1; }
+        }
+        .typing-dot {
+            animation: typingBounce 1.2s infinite ease-in-out;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="antialiased selection:bg-clinic-tealLight selection:text-clinic-teal">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ ИНФОРМАЦИИ (Как в крупных сетевых клиниках — удобно и практично) -->
+    <div class="bg-clinic-surface border-b border-clinic-border text-xs text-clinic-muted hidden md:block">
+        <div class="max-w-7xl mx-auto px-6 py-2.5 flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <span class="flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-clinic-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    ул. Ленина, д. 15
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-clinic-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Ежедневно с 09:00 до 21:00 · Приём по острой боли в день обращения
+                </span>
+            </div>
+            <div class="flex items-center space-x-5">
+                <a href="#dms" class="hover:text-clinic-teal transition-colors">Работаем по ДМС</a>
+                <a href="#tax" class="hover:text-clinic-teal transition-colors">Налоговый вычет 13%</a>
+                <button onclick="openDemoSettings()" class="text-clinic-teal font-medium hover:underline flex items-center gap-1" title="Настройка вебхука для демонстрации клиенту">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    n8n / CRM статус
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОСНОВНАЯ ШАПКА САЙТА -->
+    <header class="sticky top-0 z-40 bg-clinic-bg/90 backdrop-blur-md border-b border-clinic-border/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+            <!-- Логотип: лаконичный медицинский знак без шаблонных иконок зубов и капса -->
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <svg class="w-9 h-9 text-clinic-teal group-hover:text-clinic-tealDark transition-colors shrink-0" viewBox="0 0 36 36" fill="none">
+                    <circle cx="18" cy="18" r="17" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/>
+                    <path d="M18 9v18M9 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="18" cy="18" r="4" fill="#FAF9F6" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <div class="flex flex-col">
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="font-display font-bold text-xl tracking-tight text-clinic-slate">ДентаПлюс</span>
+                        <span class="text-xs font-medium text-clinic-teal">клиника</span>
+                    </div>
+                    <span class="text-xs text-clinic-muted leading-none mt-0.5 whitespace-nowrap">Стоматология в центре</span>
+                </div>
+            </a>
+
+            <!-- Навигация (Десктоп) -->
+            <nav class="hidden xl:flex items-center space-x-6 text-sm font-medium text-clinic-slate shrink-0">
+                <a href="#services" class="hover:text-clinic-teal transition-colors whitespace-nowrap">Услуги и цены</a>
+                <a href="#approach" class="hover:text-clinic-teal transition-colors whitespace-nowrap">Подход и технологии</a>
+                <a href="#doctors" class="hover:text-clinic-teal transition-colors whitespace-nowrap">Врачи клиники</a>
+                <a href="#reviews" class="hover:text-clinic-teal transition-colors whitespace-nowrap">Истории пациентов</a>
+                <a href="#contacts" class="hover:text-clinic-teal transition-colors whitespace-nowrap">Контакты</a>
+            </nav>
+
+            <!-- Телефон и кнопка записи -->
+            <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+                <a href="tel:+74951234567" class="hidden sm:flex flex-col text-right shrink-0">
+                    <span class="font-display font-semibold text-base text-clinic-slate hover:text-clinic-teal transition-colors whitespace-nowrap">+7 (495) 123-45-67</span>
+                    <span class="text-xs text-clinic-muted whitespace-nowrap">Перезвоним за 2 минуты</span>
+                </a>
+                <button onclick="startChatBooking()" class="bg-clinic-teal hover:bg-clinic-tealDark text-white text-sm font-medium px-5 py-3 rounded-xl transition-all shadow-sm hover:shadow active:scale-[0.99] whitespace-nowrap shrink-0">
+                    Записаться онлайн
+                </button>
+                <!-- Кнопка мобильного меню -->
+                <button id="mobile-menu-btn" class="xl:hidden p-2.5 rounded-xl border border-clinic-border text-clinic-slate hover:bg-white shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-clinic-border px-6 py-4 space-y-3">
+            <a href="#services" class="block py-2 text-sm font-medium text-clinic-slate">Услуги и цены</a>
+            <a href="#approach" class="block py-2 text-sm font-medium text-clinic-slate">Подход и технологии</a>
+            <a href="#doctors" class="block py-2 text-sm font-medium text-clinic-slate">Врачи клиники</a>
+            <a href="#reviews" class="block py-2 text-sm font-medium text-clinic-slate">Истории пациентов</a>
+            <a href="#contacts" class="block py-2 text-sm font-medium text-clinic-slate">Контакты</a>
+            <div class="pt-2 border-t border-clinic-border flex items-center justify-between">
+                <a href="tel:+74951234567" class="font-semibold text-clinic-teal">+7 (495) 123-45-67</a>
+                <button onclick="openChatWidget()" class="text-xs bg-clinic-tealLight text-clinic-teal px-3 py-1.5 rounded-lg font-medium">Чат-помощник</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. ПЕРВЫЙ ЭКРАН (HERO) — Спокойный, сбалансированный, фокусируется на доверии и прозрачности -->
+        <section class="pt-10 pb-16 md:pt-16 md:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Левая текстовая колонка -->
+                    <div class="lg:col-span-6 space-y-6 reveal">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-clinic-tealLight text-clinic-teal text-xs font-medium">
+                            <span class="w-1.5 h-1.5 rounded-full bg-clinic-teal"></span>
+                            Лечение под микроскопом Carl Zeiss · Гарантия по договору
+                        </div>
+                        
+                        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[44px] text-clinic-slate leading-[1.15] tracking-tight">
+                            Стоматология, где план лечения понятен до начала работы
+                        </h1>
+                        
+                        <p class="text-base sm:text-lg text-clinic-muted leading-relaxed max-w-xl">
+                            Проводим точную 3D-диагностику за 20 минут, показываем снимки на экране и фиксируем стоимость каждого этапа в договоре. Без навязанных процедур и боли.
+                        </p>
+
+                        <!-- Кнопки целевых действий -->
+                        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                            <button onclick="openChatWidget()" class="bg-clinic-teal hover:bg-clinic-tealDark text-white font-medium px-7 py-4 rounded-xl transition-all shadow-soft flex items-center justify-center gap-2">
+                                <span>Записаться на приём</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                            <button onclick="openChatWidget('Помогите рассчитать стоимость лечения')" class="bg-white hover:bg-clinic-warm text-clinic-slate border border-clinic-border font-medium px-6 py-4 rounded-xl transition-all flex items-center justify-center gap-2.5">
+                                <svg class="w-5 h-5 text-clinic-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                                <span>Спросить онлайн-куратора</span>
+                            </button>
+                        </div>
+
+                        <!-- Факты / Доверительные маркеры -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-clinic-border">
+                            <div>
+                                <div class="font-display font-bold text-2xl text-clinic-slate">14 лет</div>
+                                <div class="text-xs text-clinic-muted mt-0.5">клинической практики в Москве</div>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-2xl text-clinic-slate">4.9 ★</div>
+                                <div class="text-xs text-clinic-muted mt-0.5">рейтинг на ПроДокторов и Яндекс</div>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-2xl text-clinic-slate">0 ₽</div>
+                                <div class="text-xs text-clinic-muted mt-0.5">консультация при начале лечения</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая визуальная колонка -->
+                    <div class="lg:col-span-6 reveal delay-200">
+                        <div class="relative rounded-3xl overflow-hidden bg-clinic-warm shadow-soft border border-clinic-border/60">
+                            <img 
+                                src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" 
+                                alt="Светлый современный кабинет стоматологической клиники ДентаПлюс" 
+                                class="w-full h-[380px] sm:h-[460px] object-cover"
+                                onerror="this.src='https://placehold.co/800x600/E8F3F3/0F6E6E?text=Клиника+ДентаПлюс'"
+                            >
+                            <!-- Плавающая карточка-акцент поверх фото -->
+                            <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-xs bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-card border border-clinic-border">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-clinic-tealLight text-clinic-teal flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-clinic-slate">Антистресс-подход</div>
+                                        <p class="text-xs text-clinic-muted mt-0.5 leading-relaxed">Компьютерная анестезия STA без ощущения укола и лечение во сне для сложных случаев.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. БЛОК ПРЕИМУЩЕСТВ И СЕРВИСА (Вдохновлено структурой крупных клиник: конкретика вместо общих слов) -->
+        <section id="approach" class="py-16 bg-white border-y border-clinic-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="max-w-2xl reveal">
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-clinic-slate">
+                        Почему пациенты рекомендуют нас близким
+                    </h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+                    <!-- Карточка 1 -->
+                    <div class="p-6 rounded-2xl bg-clinic-bg border border-clinic-border/80 reveal">
+                        <div class="w-11 h-11 rounded-xl bg-clinic-tealLight text-clinic-teal flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg text-clinic-slate">Оптика 25-кратного увеличения</h3>
+                        <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
+                            Лечим каналы и ставим пломбы под микроскопом Carl Zeiss — сохраняем здоровые ткани зуба до десятых долей миллиметра.
+                        </p>
+                    </div>
+
+                    <!-- Карточка 2 -->
+                    <div class="p-6 rounded-2xl bg-clinic-bg border border-clinic-border/80 reveal delay-100">
+                        <div class="w-11 h-11 rounded-xl bg-clinic-tealLight text-clinic-teal flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg text-clinic-slate">Фиксированная смета</h3>
+                        <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
+                            После первичной диагностики вы получаете 2–3 варианта финансового плана. Цена не вырастет в кресле во время приёма.
+                        </p>
+                    </div>
+
+                    <!-- Карточка 3 -->
+                    <div class="p-6 rounded-2xl bg-clinic-bg border border-clinic-border/80 reveal delay-200">
+                        <div class="w-11 h-11 rounded-xl bg-clinic-tealLight text-clinic-teal flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg text-clinic-slate">Собственная зуботехническая лаборатория</h3>
+                        <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
+                            Изготавливаем керамические виниры и коронки за 3–5 дней вместо 3 недель с индивидуальной примеркой цвета и формы.
+                        </p>
+                    </div>
+
+                    <!-- Карточка 4 -->
+                    <div class="p-6 rounded-2xl bg-clinic-bg border border-clinic-border/80 reveal delay-300">
+                        <div class="w-11 h-11 rounded-xl bg-clinic-tealLight text-clinic-teal flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg text-clinic-slate">Личный координатор лечения</h3>
+                        <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
+                            Поможет состыковать визиты к смежным врачам, подготовит документы для ДМС или налогового вычета и напомнит о приёме.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. УСЛУГИ И ПРОЗРАЧНЫЙ ПРАЙС С ТАБАМИ (Удобная навигация по направлениям) -->
+        <section id="services" class="py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+                    <div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-clinic-slate">
+                            Популярные услуги клиники
+                        </h2>
+                    </div>
+                    <p class="text-sm text-clinic-muted max-w-md">
+                        Указана итоговая стоимость «под ключ», включающая анестезию, стерильный набор и работу врача.
+                    </p>
+                </div>
+
+                <!-- Фильтр-табы категорий -->
+                <div class="flex flex-wrap gap-2 mt-8 reveal" id="service-tabs">
+                    <button data-category="all" class="tab-btn active px-4 py-2.5 rounded-xl text-sm font-medium bg-clinic-teal text-white transition-all">
+                        Все направления
+                    </button>
+                    <button data-category="therapy" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-white text-clinic-slate border border-clinic-border hover:border-clinic-teal transition-all">
+                        Терапия и гигиена
+                    </button>
+                    <button data-category="implant" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-white text-clinic-slate border border-clinic-border hover:border-clinic-teal transition-all">
+                        Имплантация и хирургия
+                    </button>
+                    <button data-category="ortho" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-white text-clinic-slate border border-clinic-border hover:border-clinic-teal transition-all">
+                        Ортопедия и виниры
+                    </button>
+                    <button data-category="aligners" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-white text-clinic-slate border border-clinic-border hover:border-clinic-teal transition-all">
+                        Исправление прикуса
+                    </button>
+                </div>
+
+                <!-- Сетка услуг -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8" id="services-grid">
+                    <!-- Услуга 1 -->
+                    <div class="service-card bg-white rounded-2xl p-6 border border-clinic-border shadow-card flex flex-col justify-between reveal" data-cat="therapy">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-clinic-tealLight text-clinic-teal">Профилактика</span>
+                                <span class="text-xs text-clinic-muted">60 минут</span>
+                            </div>
+                            <h3 class="font-display font-semibold text-lg text-clinic-slate">Комплексная гигиена AirFlow Prophylaxis</h3>
+                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
+                                Бережное удаление налёта и камня тёплой водой с порошком эритритола, полировка и укрепление эмали.
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-6 border-t border-clinic-border flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-clinic-muted block">Стоимость</span>
+                                <span class="font-display font-bold text-lg text-clinic-slate">от 4 500 ₽</span>
+                            </div>
+                            <button onclick="startChatBooking('Комплексная гигиена AirFlow + ультразвук (от 4 500 ₽)')" class="px-4 py-2 rounded-xl bg-clinic-bg hover:bg-clinic-teal hover:text-white text-clinic-slate text-sm font-medium transition-colors">
+                                Записаться
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Услуга 2 -->
+                    <div class="service-card bg-white rounded-2xl p-6 border border-clinic-border shadow-card flex flex-col justify-between reveal delay-100" data-cat="therapy">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-clinic-tealLight text-clinic-teal">Терапия</span>
+                                <span class="text-xs text-clinic-muted">анестезия + пломба</span>
+                            </div>
+                            <h3 class="font-display font-semibold text-lg text-clinic-slate">Лечение кариеса (с анестезией и световой пломбой)</h3>
+                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
+                                Бережное лечение с местной анестезией и восстановлением анатомии зуба световой пломбой.
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-6 border-t border-clinic-border flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-clinic-muted block">Стоимость</span>
+                                <span class="font-display font-bold text-lg text-clinic-slate">от 5 500 ₽</span>
+                            </div>
+                            <button onclick="startChatBooking('Лечение кариеса (от 5 500 ₽)')" class="px-4 py-2 rounded-xl bg-clinic-bg hover:bg-clinic-teal hover:text-white text-clinic-slate text-sm font-medium transition-colors">
+                                Записаться
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Услуга 3 -->
+                    <div class="service-card bg-white rounded-2xl p-6 border border-clinic-border shadow-card flex flex-col justify-between reveal delay-200" data-cat="implant">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-clinic-tealLight text-clinic-teal">Имплантация</span>
+                                <span class="text-xs text-clinic-muted">Osstem / Straumann</span>
+                            </div>
+                            <h3 class="font-display font-semibold text-lg text-clinic-slate">Имплантация «под ключ»</h3>
+                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
+                                Установка дентального имплантата проверенных систем Osstem или Straumann с понятным планом лечения.
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-6 border-t border-clinic-border flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-clinic-muted block">Стоимость</span>
+                                <span class="font-display font-bold text-lg text-clinic-slate">от 35 000 ₽</span>
+                            </div>
+                            <button onclick="startChatBooking('Имплантация «под ключ» (от 35 000 ₽)')" class="px-4 py-2 rounded-xl bg-clinic-bg hover:bg-clinic-teal hover:text-white text-clinic-slate text-sm font-medium transition-colors">
+                                Записаться
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Услуга 4 -->
+                    <div class="service-card bg-white rounded-2xl p-6 border border-clinic-border shadow-card flex flex-col justify-between reveal" data-cat="ortho">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-clinic-tealLight text-clinic-teal">Ортопедия</span>
+                                <span class="text-xs text-clinic-muted">диоксид циркония</span>
+                            </div>
+                            <h3 class="font-display font-semibold text-lg text-clinic-slate">Коронка из диоксида циркония</h3>
+                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
+                                Прочная и эстетичная коронка с точной посадкой и естественным оттенком под цвет ваших зубов.
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-6 border-t border-clinic-border flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-clinic-muted block">Стоимость</span>
+                                <span class="font-display font-bold text-lg text-clinic-slate">от 22 000 ₽</span>
+                            </div>
+                            <button onclick="startChatBooking('Коронка из диоксида циркония (от 22 000 ₽)')" class="px-4 py-2 rounded-xl bg-clinic-bg hover:bg-clinic-teal hover:text-white text-clinic-slate text-sm font-medium transition-colors">
+                                Записаться
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Услуга 5 -->
+                    <div class="service-card bg-white rounded-2xl p-6 border border-clinic-border shadow-card flex flex-col justify-between reveal delay-100" data-cat="aligners">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-clinic-tealLight text-clinic-teal">Ортодонтия</span>
+                                <span class="text-xs text-clinic-muted">3D-прогноз улыбки</span>
+                            </div>
+                            <h3 class="font-display font-semibold text-lg text-clinic-slate">Прозрачные элайнеры FlexiLigner</h3>
+                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
+                                Незаметное выравнивание зубов без брекетов и ограничений в еде. Вы увидите финальный результат на 3D-модели до старта.
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-6 border-t border-clinic-border flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-clinic-muted block">Кейс «под ключ»</span>
+                                <span class="font-display font-bold text-lg text-clinic-slate">от 165 000 ₽</span>
+                            </div>
+                            <button onclick="startChatBooking('Консультация ортодонта по элайнерам')" class="px-4 py-2 rounded-xl bg-clinic-bg hover:bg-clinic-teal hover:text-white text-clinic-slate text-sm font-medium transition-colors">
+                                Записаться
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Услуга 6 -->
+                    <div class="service-card bg-white rounded-2xl p-6 border border-clinic-border shadow-card flex flex-col justify-between reveal delay-200" data-cat="implant">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-clinic-tealLight text-clinic-teal">Хирургия</span>
+                                <span class="text-xs text-clinic-muted">с анестезией</span>
+                            </div>
+                            <h3 class="font-display font-semibold text-lg text-clinic-slate">Удаление зуба / зуба мудрости</h3>
+                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
+                                Аккуратное удаление простого или сложного зуба мудрости с местной анестезией и рекомендациями по восстановлению.
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-6 border-t border-clinic-border flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-clinic-muted block">Стоимость</span>
+                                <span class="font-display font-bold text-lg text-clinic-slate">от 3 500 ₽</span>
+                            </div>
+                            <button onclick="startChatBooking('Удаление зуба (от 3 500 ₽ / сложное от 7 000 ₽)')" class="px-4 py-2 rounded-xl bg-clinic-bg hover:bg-clinic-teal hover:text-white text-clinic-slate text-sm font-medium transition-colors">
+                                Записаться
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. БЛОК ДМС И СЕРВИСНЫХ ПРИВИЛЕГИЙ -->
+        <section id="dms" class="py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="rounded-3xl bg-clinic-warm border border-clinic-border p-8 md:p-12 grid lg:grid-cols-12 gap-8 items-center reveal">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-white text-clinic-teal text-xs font-semibold">Удобная оплата</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-clinic-slate">
+                            Лечение по полису ДМС и рассрочка 0% без переплат
+                        </h2>
+                        <p class="text-sm sm:text-base text-clinic-muted leading-relaxed">
+                            Сотрудничаем с 18 ведущими страховыми компаниями (СОГАЗ, АльфаСтрахование, Ингосстрах, РЕСО). Если услуга не входит в ваш полис — действует привилегия 10% на комплексное лечение.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2 text-xs font-medium text-clinic-slate">
+                            <span class="px-3.5 py-2 rounded-xl bg-white border border-clinic-border">СОГАЗ</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white border border-clinic-border">АльфаСтрахование</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white border border-clinic-border">Ингосстрах</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white border border-clinic-border">РЕСО-Гарантия</span>
+                            <span class="px-3.5 py-2 rounded-xl bg-white border border-clinic-border">+14 страховых</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-clinic-border shadow-card">
+                        <h3 class="font-display font-semibold text-lg text-clinic-slate">Проверить обслуживание по ДМС</h3>
+                        <p class="text-xs text-clinic-muted mt-1">Администратор согласует гарантийное письмо со страховой за 15 минут.</p>
+                        <form onsubmit="handleQuickDms(event)" class="mt-4 space-y-3">
+                            <input type="text" id="dms-company" required placeholder="Название страховой компании" class="w-full px-4 py-3 rounded-xl bg-clinic-bg border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal">
+                            <input type="tel" id="dms-phone" required placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 rounded-xl bg-clinic-bg border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal">
+                            <button type="submit" class="w-full bg-clinic-teal hover:bg-clinic-tealDark text-white text-sm font-medium py-3.5 rounded-xl transition-colors">
+                                Запросить согласование
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ВРАЧИ КЛИНИКИ -->
+        <section id="doctors" class="py-16 md:py-24 bg-white border-t border-clinic-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+                    <div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-clinic-slate">
+                            Специалисты с узкой экспертизой
+                        </h2>
+                    </div>
+                    <p class="text-sm text-clinic-muted max-w-md">
+                        Каждый врач занимается своим направлением и регулярно проходит стажировки в европейских учебных центрах.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
+                    <!-- Врач 1 -->
+                    <div class="group rounded-2xl bg-clinic-bg border border-clinic-border overflow-hidden reveal">
+                        <div class="aspect-[4/3] overflow-hidden bg-clinic-warm">
+                            <img 
+                                src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80" 
+                                alt="Савельев Андрей Викторович" 
+                                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.src='https://placehold.co/600x450/E8F3F3/0F6E6E?text=Врач+имплантолог'"
+                            >
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between text-xs text-clinic-teal font-medium mb-1.5">
+                                <span>Главный врач · Хирург-имплантолог</span>
+                                <span>Стаж 16 лет</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-clinic-slate">Савельев Андрей Викторович</h3>
+                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
+                                Специализируется на одномоментной имплантации, костной пластике и тотальной реабилитации по протоколу All-on-4.
+                            </p>
+                            <button onclick="startChatBooking('Запись к врачу: Савельев А.В. (имплантолог)')" class="mt-5 w-full py-2.5 rounded-xl border border-clinic-border bg-white hover:border-clinic-teal hover:text-clinic-teal text-sm font-medium transition-colors">
+                                Записаться к доктору
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Врач 2 -->
+                    <div class="group rounded-2xl bg-clinic-bg border border-clinic-border overflow-hidden reveal delay-100">
+                        <div class="aspect-[4/3] overflow-hidden bg-clinic-warm">
+                            <img 
+                                src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80" 
+                                alt="Ковалёва Елена Сергеевна" 
+                                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.src='https://placehold.co/600x450/E8F3F3/0F6E6E?text=Врач+терапевт'"
+                            >
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between text-xs text-clinic-teal font-medium mb-1.5">
+                                <span>Терапевт-эндодонтист</span>
+                                <span>Стаж 11 лет</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-clinic-slate">Ковалёва Елена Сергеевна</h3>
+                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
+                                Эксперт по лечению сложных корневых каналов под микроскопом и художественной реставрации фронтальной группы зубов.
+                            </p>
+                            <button onclick="startChatBooking('Запись к врачу: Ковалёва Е.С. (терапевт)')" class="mt-5 w-full py-2.5 rounded-xl border border-clinic-border bg-white hover:border-clinic-teal hover:text-clinic-teal text-sm font-medium transition-colors">
+                                Записаться к доктору
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Врач 3 -->
+                    <div class="group rounded-2xl bg-clinic-bg border border-clinic-border overflow-hidden reveal delay-200">
+                        <div class="aspect-[4/3] overflow-hidden bg-clinic-warm">
+                            <img 
+                                src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80" 
+                                alt="Морозов Дмитрий Игоревич" 
+                                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.src='https://placehold.co/600x450/E8F3F3/0F6E6E?text=Врач+ортопед'"
+                            >
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between text-xs text-clinic-teal font-medium mb-1.5">
+                                <span>Ортопед · Гнатолог</span>
+                                <span>Стаж 13 лет</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-clinic-slate">Морозов Дмитрий Игоревич</h3>
+                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
+                                Цифровое моделирование улыбки, установка керамических виниров E-max и лечение дисфункции височно-нижнечелюстного сустава.
+                            </p>
+                            <button onclick="startChatBooking('Запись к врачу: Морозов Д.И. (ортопед)')" class="mt-5 w-full py-2.5 rounded-xl border border-clinic-border bg-white hover:border-clinic-teal hover:text-clinic-teal text-sm font-medium transition-colors">
+                                Записаться к доктору
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ОТЗЫВЫ ПАЦИЕНТОВ -->
+        <section id="reviews" class="py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="max-w-2xl reveal">
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-clinic-slate">
+                        Что говорят наши пациенты
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mt-10">
+                    <div class="bg-white p-6 rounded-2xl border border-clinic-border shadow-card reveal">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-amber-500 text-sm tracking-widest">★★★★★</span>
+                            <span class="text-xs text-clinic-muted">Яндекс Карты</span>
+                        </div>
+                        <p class="text-sm text-clinic-slate leading-relaxed">
+                            «Обратилась с острой болью в шестёрке, которую в другой клинике предлагали только удалять. Елена Сергеевна перелечила каналы под микроскопом за два визита. Прошло полгода — зуб абсолютно не беспокоит.»
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-clinic-border flex items-center justify-between text-xs">
+                            <span class="font-semibold text-clinic-slate">Марина К.</span>
+                            <span class="text-clinic-muted">Терапия под микроскопом</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-clinic-border shadow-card reveal delay-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-amber-500 text-sm tracking-widest">★★★★★</span>
+                            <span class="text-xs text-clinic-muted">ПроДокторов</span>
+                        </div>
+                        <p class="text-sm text-clinic-slate leading-relaxed">
+                            «Ставил два импланта Straumann у Андрея Викторовича. Больше всего понравился подход: сразу составили смету, расписали каждый рубль, никаких доплат в процессе не появилось. Сама операция заняла полчаса.»
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-clinic-border flex items-center justify-between text-xs">
+                            <span class="font-semibold text-clinic-slate">Алексей Громов</span>
+                            <span class="text-clinic-muted">Имплантация зубов</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-clinic-border shadow-card reveal delay-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-amber-500 text-sm tracking-widest">★★★★★</span>
+                            <span class="text-xs text-clinic-muted">Отзовик</span>
+                        </div>
+                        <p class="text-sm text-clinic-slate leading-relaxed">
+                            «Очень спокойная атмосфера, нет ощущения больницы. Хожу сюда на профгигиену каждые полгода. Аппарат с тёплой водой — вообще не больно даже на чувствительных зубах.»
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-clinic-border flex items-center justify-between text-xs">
+                            <span class="font-semibold text-clinic-slate">Ольга В.</span>
+                            <span class="text-clinic-muted">Профессиональная гигиена</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. КОНТАКТЫ И ФОРМА ЗАПИСИ -->
+        <section id="contacts" class="py-16 bg-white border-t border-clinic-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+                    <!-- Информация о клинике -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-6 reveal">
+                        <div>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl text-clinic-slate">
+                                Ждём вас в центре Москвы
+                            </h2>
+                            <p class="text-sm text-clinic-muted mt-3 leading-relaxed">
+                                Собственная бесплатная парковка для пациентов во внутреннем дворе клиники — просто сообщите номер автомобиля администратору при записи.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4 text-sm">
+                            <div class="p-4 rounded-2xl bg-clinic-bg border border-clinic-border">
+                                <div class="text-xs text-clinic-muted">Адрес клиники</div>
+                                <div class="font-semibold text-clinic-slate mt-0.5">ул. Ленина, д. 15</div>
+                                <div class="text-xs text-clinic-teal mt-1">Удобный подъезд и парковка рядом с клиникой</div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="p-4 rounded-2xl bg-clinic-bg border border-clinic-border">
+                                    <div class="text-xs text-clinic-muted">Телефон записи</div>
+                                    <a href="tel:+74951234567" class="font-semibold text-clinic-slate mt-0.5 block hover:text-clinic-teal">+7 (495) 123-45-67</a>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-clinic-bg border border-clinic-border">
+                                    <div class="text-xs text-clinic-muted">Режим работы</div>
+                                    <div class="font-semibold text-clinic-slate mt-0.5">09:00 – 21:00 ежедневно</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка прямой онлайн-записи -->
+                    <div class="lg:col-span-7 bg-clinic-bg rounded-3xl p-6 sm:p-10 border border-clinic-border reveal delay-100">
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-clinic-slate">Запись на первичный приём</h3>
+                        <p class="text-sm text-clinic-muted mt-1.5">
+                            Оставьте контакты — мы подберём удобное окно, закрепим за вами врача и отправим маршрут в WhatsApp или Telegram.
+                        </p>
+
+                        <form onsubmit="handleMainFormSubmit(event)" class="mt-6 grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-clinic-slate mb-1.5">Ваше имя</label>
+                                <input type="text" id="main-name" required placeholder="Например, Анна" class="w-full px-4 py-3 rounded-xl bg-white border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-clinic-slate mb-1.5">Телефон</label>
+                                <input type="tel" id="main-phone" required placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 rounded-xl bg-white border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-medium text-clinic-slate mb-1.5">Что вас беспокоит или какая услуга интересует?</label>
+                                <select id="main-service" class="w-full px-4 py-3 rounded-xl bg-white border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal">
+                                    <option value="Первичная консультация и диагностика">Первичная консультация и диагностика</option>
+                                    <option value="Острая боль / срочный приём">Острая боль / срочный приём</option>
+                                    <option value="Профессиональная гигиена AirFlow">Профессиональная гигиена AirFlow</option>
+                                    <option value="Лечение кариеса / пульпита">Лечение кариеса / пульпита</option>
+                                    <option value="Имплантация или протезирование">Имплантация или протезирование</option>
+                                    <option value="Исправление прикуса (брекеты / элайнеры)">Исправление прикуса (брекеты / элайнеры)</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <p class="text-[11px] text-clinic-muted max-w-xs">
+                                    Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности и обработкой персональных данных.
+                                </p>
+                                <button type="submit" class="bg-clinic-teal hover:bg-clinic-tealDark text-white font-medium px-8 py-3.5 rounded-xl transition-colors shrink-0">
+                                    Отправить заявку
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="bg-clinic-slate text-slate-300 py-12 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between gap-8">
+            <div class="space-y-2 max-w-md">
+                <div class="font-display font-bold text-lg text-white">ДентаПлюс</div>
+                <p class="text-slate-400 leading-relaxed">
+                    Медицинская лицензия № Л041-01137-77/00348912. Имеются противопоказания, необходима консультация специалиста.
+                </p>
+                <p class="text-slate-500 pt-2">
+                    Демонстрационный макет сайта для стоматологических клиник с модулем AI-записи и интеграцией n8n.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-8">
+                <div class="space-y-2">
+                    <div class="font-semibold text-white">Пациентам</div>
+                    <ul class="space-y-1.5 text-slate-400">
+                        <li><a href="#services" class="hover:text-white">Прайс-лист</a></li>
+                        <li><a href="#dms" class="hover:text-white">Обслуживание по ДМС</a></li>
+                        <li><a href="#doctors" class="hover:text-white">Наши врачи</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-2">
+                    <div class="font-semibold text-white">Интеграции (Демо)</div>
+                    <ul class="space-y-1.5 text-slate-400">
+                        <li><button onclick="openChatWidget()" class="hover:text-white">AI-консультант записи</button></li>
+                        <li><button onclick="openDemoSettings()" class="hover:text-white">Подключить n8n Webhook</button></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- ВСТРОЕННЫЙ ЧАТ-БОТ КОНСУЛЬТАНТ ДЛЯ ЗАПИСИ (ГОТОВ К ПОДКЛЮЧЕНИЮ N8N)   -->
+    <!-- ===================================================================== -->
+    <div id="ai-chat-container" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <!-- Окно чата -->
+        <div id="chat-window" class="hidden mb-3 w-[calc(100vw-2.5rem)] sm:w-[390px] bg-white rounded-3xl shadow-2xl border border-clinic-border overflow-hidden flex flex-col transition-all duration-300" style="height: 520px; max-height: 78vh;">
+            <!-- Шапка чата -->
+            <div class="bg-clinic-teal text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center font-display font-bold text-sm">
+                            АД
+                        </div>
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-clinic-teal"></span>
+                    </div>
+                    <div>
+                        <div class="font-display font-semibold text-sm leading-tight">Елена · Онлайн-куратор</div>
+                        <div class="text-[11px] text-teal-100 flex items-center gap-1.5 mt-0.5">
+                            <span id="chat-mode-badge">AI-ассистент клиники</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1">
+                    <!-- Кнопка настройки n8n прямо из чата -->
+                    <button onclick="openDemoSettings()" class="p-2 rounded-xl hover:bg-white/10 text-teal-100 hover:text-white transition-colors" title="Настроить интеграцию n8n">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </button>
+                    <button onclick="toggleChatWidget()" class="p-2 rounded-xl hover:bg-white/10 text-white transition-colors" aria-label="Закрыть чат">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Лента сообщений -->
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto chat-scroll space-y-3 bg-clinic-bg/60 text-sm">
+                <!-- Приветственное сообщение добавляется через JS -->
+            </div>
+
+            <!-- Поле ввода -->
+            <form onsubmit="handleChatSubmit(event)" class="p-3 bg-white border-t border-clinic-border flex items-center gap-2 shrink-0">
+                <input 
+                    type="text" 
+                    id="chat-input" 
+                    placeholder="Напишите вопрос или желаемое время..." 
+                    autocomplete="off"
+                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-clinic-bg border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal"
+                >
+                <button type="submit" class="p-2.5 rounded-xl bg-clinic-teal hover:bg-clinic-tealDark text-white transition-colors shrink-0" aria-label="Отправить">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                </button>
+            </form>
+        </div>
+
+        <!-- Плавающая кнопка вызова чата -->
+        <button id="chat-launcher" onclick="toggleChatWidget()" class="group flex items-center gap-3 bg-clinic-teal hover:bg-clinic-tealDark text-white pl-4 pr-5 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all">
+            <div class="relative flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-clinic-teal"></span>
+            </div>
+            <span class="text-sm font-medium hidden sm:inline">Онлайн-запись в чате</span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛЬНОЕ ОКНО НАСТРОЙКИ N8N WEBHOOK (ДЛЯ ДЕМОНСТРАЦИИ КЛИЕНТУ)       -->
+    <!-- ===================================================================== -->
+    <div id="n8n-settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-clinic-border relative">
+            <button onclick="closeDemoSettings()" class="absolute top-5 right-5 p-2 rounded-xl text-clinic-muted hover:bg-clinic-bg">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <h3 class="font-display font-bold text-xl text-clinic-slate">Подключение чат-бота к n8n</h3>
+            <p class="text-xs text-clinic-muted mt-2 leading-relaxed">
+                Сейчас бот подключён к боевому вебхуку на вашем сервере Beget. При необходимости вы можете изменить URL вашего <strong>n8n Webhook</strong> здесь.
+            </p>
+
+            <div class="mt-4 space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-clinic-slate mb-1">n8n Webhook POST URL (опционально)</label>
+                    <input type="url" id="n8n-webhook-input" placeholder="https://thuederulanar.beget.app/webhook/clinic-chat" class="w-full px-3.5 py-2.5 rounded-xl bg-clinic-bg border border-clinic-border text-xs font-mono focus:outline-none focus:border-clinic-teal">
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-900 text-slate-200 text-[11px] font-mono overflow-x-auto">
+                    <div class="text-slate-400 mb-1">// Формат JSON, который сайт отправляет в n8n:</div>
+                    <pre>{
+  "sessionId": "session_1734...",
+  "message": "Хочу записаться на чистку завтра",
+  "leadData": { "name": "Анна", "phone": "+7..." },
+  "source": "aura_dent_web_widget"
+}</pre>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button onclick="resetN8nWebhook()" class="px-4 py-2.5 rounded-xl text-xs font-medium text-clinic-muted hover:bg-clinic-bg">
+                        Сбросить в демо-режим
+                    </button>
+                    <button onclick="saveN8nWebhook()" class="px-5 py-2.5 rounded-xl bg-clinic-teal text-white text-xs font-medium hover:bg-clinic-tealDark">
+                        Сохранить и применить
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЕ (ВМЕСТО ALERT) -->
+    <div id="toast-notification" class="fixed top-24 right-5 z-50 hidden max-w-sm bg-clinic-slate text-white px-5 py-4 rounded-2xl shadow-xl border border-slate-700 transition-all">
+        <div class="flex items-start gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
+            <div>
+                <div id="toast-title" class="font-display font-semibold text-sm">Заявка принята</div>
+                <p id="toast-text" class="text-xs text-slate-300 mt-0.5 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- АККУРАТНАЯ ПЛАШКА COOKIE-ФАЙЛОВ (Слева снизу, видима по умолчанию) -->
+    <div id="cookie-banner" class="fixed bottom-5 left-5 z-50 w-[calc(100vw-2.5rem)] sm:w-[370px] bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 shadow-2xl border border-clinic-border transition-all duration-300 ease-out">
+        <div class="flex items-start gap-3.5">
+            <div class="w-9 h-9 rounded-xl bg-clinic-tealLight text-clinic-teal flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div class="flex-1">
+                <div class="font-display font-semibold text-sm text-clinic-slate">Мы используем файлы cookie</div>
+                <p class="text-xs text-clinic-muted mt-1 leading-relaxed">
+                    Это помогает сохранять историю вашего диалога с онлайн-куратором и делать запись на приём удобнее.
+                </p>
+                <div class="flex items-center gap-2 mt-3.5">
+                    <button onclick="acceptCookies('all')" class="px-4 py-2 rounded-xl bg-clinic-teal hover:bg-clinic-tealDark text-white text-xs font-medium transition-colors">
+                        Хорошо, понятно
+                    </button>
+                    <button onclick="acceptCookies('essential')" class="px-3 py-2 rounded-xl text-clinic-muted hover:text-clinic-slate hover:bg-clinic-bg text-xs font-medium transition-colors">
+                        Только необходимые
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * 1. ПЛАВНЫЕ АНИМАЦИИ ПОЯВЛЕНИЯ ПРИ ПРОКРУТКЕ (IntersectionObserver)
+         * =========================================================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(el => observer.observe(el));
+
+            // Инициализация приветственного сообщения чат-бота
+            initChatBot();
+
+            // Проверка статуса cookie (если пользователь уже нажимал кнопку — скрываем)
+            initCookieBanner();
+        });
+
+        function initCookieBanner() {
+            const banner = document.getElementById('cookie-banner');
+            if (!banner) return;
+            let consent = null;
+            try {
+                consent = localStorage.getItem('dental_cookie_consent');
+            } catch (e) {
+                // Игнорируем ограничения localStorage при открытии с диска file://
+            }
+            if (consent) {
+                banner.style.display = 'none';
+            }
+        }
+
+        function acceptCookies(level) {
+            try {
+                localStorage.setItem('dental_cookie_consent', level);
+            } catch (e) {}
+            const banner = document.getElementById('cookie-banner');
+            if (!banner) return;
+            banner.style.opacity = '0';
+            banner.style.transform = 'translateY(16px)';
+            setTimeout(() => {
+                banner.style.display = 'none';
+            }, 300);
+        }
+
+        // Мобильное меню
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        /**
+         * =========================================================================
+         * 2. ФИЛЬТРАЦИЯ УСЛУГ ПО КАТЕГОРИЯМ
+         * =========================================================================
+         */
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const serviceCards = document.querySelectorAll('.service-card');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => {
+                    b.classList.remove('bg-clinic-teal', 'text-white');
+                    b.classList.add('bg-white', 'text-clinic-slate', 'border', 'border-clinic-border');
+                });
+                btn.classList.add('bg-clinic-teal', 'text-white');
+                btn.classList.remove('bg-white', 'text-clinic-slate', 'border', 'border-clinic-border');
+
+                const category = btn.getAttribute('data-category');
+                serviceCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-cat') === category) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        /**
+         * =========================================================================
+         * 3. УПРАВЛЕНИЕ ФОРМАМИ И УВЕДОМЛЕНИЯМИ
+         * =========================================================================
+         */
+        function showToast(title, text) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-text').textContent = text;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        }
+
+        function handleMainFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('main-name').value;
+            const phone = document.getElementById('main-phone').value;
+            const service = document.getElementById('main-service').value;
+
+            sendLeadToN8n({
+                type: 'footer_form',
+                name,
+                phone,
+                service
+            });
+
+            e.target.reset();
+            showToast(
+                `Заявка получена, ${name}`,
+                `Подбираем окно на «${service}». Ожидайте звонка или сообщения в мессенджер.`
+            );
+        }
+
+        function handleQuickDms(e) {
+            e.preventDefault();
+            const company = document.getElementById('dms-company').value;
+            const phone = document.getElementById('dms-phone').value;
+            e.target.reset();
+            showToast(
+                'Запрос по ДМС отправлен',
+                `Проверяем программу страховой «${company}» и свяжемся по номеру ${phone}.`
+            );
+        }
+
+        /**
+         * =========================================================================
+         * 4. АРХИТЕКТУРА ЧАТ-БОТА КОНСУЛЬТАНТА (N8N НА BEGET)
+         * =========================================================================
+         */
+        const DEFAULT_N8N_URL = 'https://thuederulanar.beget.app/webhook/clinic-chat';
+
+        function getInitialWebhookUrl() {
+            try {
+                const saved = localStorage.getItem('aura_dent_n8n_webhook');
+                // Если в localStorage остался старый ngrok-адрес — обновляем на новый боевой Beget
+                if (saved && saved.includes('ngrok-free.dev')) {
+                    localStorage.setItem('aura_dent_n8n_webhook', DEFAULT_N8N_URL);
+                    return DEFAULT_N8N_URL;
+                }
+                return saved || DEFAULT_N8N_URL;
+            } catch (e) {
+                return DEFAULT_N8N_URL;
+            }
+        }
+
+        const N8N_CONFIG = {
+            webhookUrl: getInitialWebhookUrl(),
+            sessionId: 'session_' + Math.random().toString(36).substring(2, 11)
+        };
+
+        function getN8nHeaders() {
+            return {
+                'Content-Type': 'application/json'
+            };
+        }
+
+        const chatState = {
+            step: 'idle',
+            bookingData: {
+                service: '',
+                time: '',
+                contact: ''
+            }
+        };
+
+        function initChatBot() {
+            updateChatModeBadge();
+            addBotMessage(
+                'Здравствуйте! Я Елена, онлайн-куратор клиники «ДентаПлюс». Помогу сориентироваться по стоимости лечения, подобрать врача или записать на удобное время. Что вас интересует?'
+            );
+        }
+
+        function toggleChatWidget() {
+            const win = document.getElementById('chat-window');
+            win.classList.toggle('hidden');
+            if (!win.classList.contains('hidden')) {
+                document.getElementById('chat-input').focus();
+            }
+        }
+
+        function openChatWidget(prefillMessage) {
+            const win = document.getElementById('chat-window');
+            win.classList.remove('hidden');
+            if (prefillMessage) {
+                processUserMessage(prefillMessage);
+            } else {
+                document.getElementById('chat-input').focus();
+            }
+        }
+
+        function startChatBooking(preselectedService) {
+            const win = document.getElementById('chat-window');
+            win.classList.remove('hidden');
+
+            if (preselectedService) {
+                addUserMessage(`Хочу записаться: ${preselectedService}`);
+                showTypingIndicator();
+
+                if (N8N_CONFIG.webhookUrl) {
+                    chatState.bookingData.service = preselectedService;
+                    removeTypingIndicator();
+                    processUserMessage(`Запишите меня на: ${preselectedService}`);
+                    return;
+                }
+
+                setTimeout(() => {
+                    removeTypingIndicator();
+                    chatState.bookingData.service = preselectedService;
+                    chatState.step = 'ask_time';
+                    addBotMessage(
+                        `Отлично, оформим запись на <strong>${escapeHtml(preselectedService)}</strong>.<br>Когда вам было бы удобнее подойти? У нас есть окна завтра утром (10:00, 12:30) и вечером после 18:00.`
+                    );
+                }, 450);
+            } else {
+                chatState.step = 'ask_service';
+                addBotMessage(
+                    'С удовольствием запишу вас! Подскажите, к какому специалисту или на какую процедуру вы планируете визит?'
+                );
+                document.getElementById('chat-input').focus();
+            }
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            processUserMessage(text);
+        }
+
+        function addUserMessage(text) {
+            const container = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex justify-end';
+            wrapper.innerHTML = `
+                <div class="bg-clinic-teal text-white px-4 py-2.5 rounded-2xl rounded-tr-sm max-w-[82%] leading-relaxed shadow-sm">
+                    ${escapeHtml(text)}
+                </div>
+            `;
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addBotMessage(text) {
+            const container = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex justify-start';
+            wrapper.innerHTML = `
+                <div class="bg-white text-clinic-slate border border-clinic-border px-4 py-3 rounded-2xl rounded-tl-sm max-w-[85%] leading-relaxed shadow-sm">
+                    ${text}
+                </div>
+            `;
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const container = document.getElementById('chat-messages');
+            const el = document.createElement('div');
+            el.id = 'typing-indicator';
+            el.className = 'flex justify-start';
+            el.innerHTML = `
+                <div class="bg-white border border-clinic-border px-4 py-3 rounded-2xl rounded-tl-sm flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-clinic-muted typing-dot"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-clinic-muted typing-dot"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-clinic-muted typing-dot"></span>
+                </div>
+            `;
+            container.appendChild(el);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const el = document.getElementById('typing-indicator');
+            if (el) el.remove();
+        }
+
+        async function processUserMessage(userText) {
+            addUserMessage(userText);
+            showTypingIndicator();
+
+            if (N8N_CONFIG.webhookUrl) {
+                try {
+                    const response = await fetch(N8N_CONFIG.webhookUrl, {
+                        method: 'POST',
+                        headers: getN8nHeaders(),
+                        body: JSON.stringify({
+                            sessionId: N8N_CONFIG.sessionId,
+                            message: userText,
+                            leadData: chatState.bookingData,
+                            timestamp: new Date().toISOString(),
+                            source: 'aura_dent_web_widget'
+                        })
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        removeTypingIndicator();
+                        const replyText = data.reply || data.output || data.text || 'Сообщение получено, передаю администратору.';
+                        addBotMessage(replyText);
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('n8n недоступен, переключаюсь на локальный сценарий:', err);
+                }
+            }
+
+            setTimeout(() => {
+                removeTypingIndicator();
+                runLocalFallback(userText);
+            }, 500);
+        }
+
+        function runLocalFallback(rawText) {
+            const text = rawText.toLowerCase();
+
+            if (chatState.step === 'ask_service') {
+                chatState.bookingData.service = rawText;
+                chatState.step = 'ask_time';
+                addBotMessage(
+                    `Отлично, отметила: <strong>${escapeHtml(rawText)}</strong>.<br>Когда вам было бы удобнее подойти? У нас есть окна завтра утром (10:00, 12:30) и вечером после 18:00.`
+                );
+                return;
+            }
+
+            if (chatState.step === 'ask_time') {
+                chatState.bookingData.time = rawText;
+                chatState.step = 'ask_contact';
+                addBotMessage(
+                    `Забронировала предварительное время: <strong>${escapeHtml(rawText)}</strong>.<br>Напишите, пожалуйста, ваше имя и номер телефона (или ник в Telegram), чтобы я отправила подтверждение и адрес.`
+                );
+                return;
+            }
+
+            if (chatState.step === 'ask_contact') {
+                chatState.bookingData.contact = rawText;
+                chatState.step = 'completed';
+
+                sendLeadToN8n({
+                    type: 'chatbot_booking',
+                    ...chatState.bookingData
+                });
+
+                addBotMessage(
+                    `Спасибо! Заявка на <strong>${escapeHtml(chatState.bookingData.service)}</strong> (${escapeHtml(chatState.bookingData.time)}) передана старшему администратору.<br><br>Мы свяжемся по контакту <strong>${escapeHtml(rawText)}</strong> в течение 2 минут для финального подтверждения.`
+                );
+                return;
+            }
+
+            if (text.includes('боль') || text.includes('срочно') || text.includes('остр')) {
+                chatState.step = 'ask_contact';
+                chatState.bookingData.service = 'Срочный приём по острой боли';
+                chatState.bookingData.time = 'Сегодня в ближайшее окно';
+                addBotMessage(
+                    'При острой боли постараемся принять в ближайшее свободное окно — клиника работает ежедневно с 09:00 до 21:00.<br><br>Оставьте ваш номер телефона, передам заявку старшему координатору для подбора времени.'
+                );
+                return;
+            }
+
+            if (text.includes('запис') || text.includes('приём') || text.includes('прием') || text.includes('консультац')) {
+                chatState.step = 'ask_service';
+                addBotMessage(
+                    'Первичная консультация с планом лечения — бесплатно. Какая услуга интересует и какое время (утро или вечер) вам удобнее?'
+                );
+                return;
+            }
+
+            if (text.includes('цен') || text.includes('стоим') || text.includes('сколько') || text.includes('прайс')) {
+                addBotMessage(
+                    'Ориентиры по прайсу:<br>• Гигиена Air Flow + ультразвук — <strong>от 4 500 ₽</strong><br>• Лечение кариеса — <strong>от 5 500 ₽</strong><br>• Удаление зуба — <strong>от 3 500 ₽</strong> (сложное — <strong>от 7 000 ₽</strong>)<br>• Имплантация «под ключ» — <strong>от 35 000 ₽</strong><br>• Коронка из диоксида циркония — <strong>от 22 000 ₽</strong><br><br>Точную стоимость определим на осмотре — какая услуга интересует?'
+                );
+                return;
+            }
+
+            if (text.includes('рассроч') || text.includes('дмс')) {
+                addBotMessage(
+                    'Да, у нас действует беспроцентная рассрочка от клиники на 6–12 месяцев без первоначального взноса, а также приём по полисам ДМС (СОГАЗ, АльфаСтрахование, Ингосстрах, РЕСО).<br><br>Напишите, на какую процедуру или консультацию вас записать и в какое время.'
+                );
+                return;
+            }
+
+            if (text.includes('адрес') || text.includes('добрат') || text.includes('метро') || text.includes('парковк')) {
+                addBotMessage(
+                    'Мы находимся по адресу: <strong>ул. Ленина, д. 15</strong>. Для пациентов рядом предусмотрена парковка.<br><br>Напишите удобный день и время — подберу окно для визита.'
+                );
+                return;
+            }
+
+            chatState.step = 'ask_service';
+            addBotMessage(
+                'Поняла вас. Чтобы врач смог дать точные рекомендации, лучше всего начать с осмотра и 3D-диагностики (это займёт около 25 минут).<br><br>Напишите, какое направление вас сейчас больше интересует?'
+            );
+        }
+
+        async function sendLeadToN8n(payload) {
+            if (!N8N_CONFIG.webhookUrl) return;
+            try {
+                await fetch(N8N_CONFIG.webhookUrl, {
+                    method: 'POST',
+                    headers: getN8nHeaders(),
+                    body: JSON.stringify({
+                        event: 'new_lead',
+                        sessionId: N8N_CONFIG.sessionId,
+                        ...payload,
+                        createdAt: new Date().toISOString()
+                    })
+                });
+            } catch (e) {
+                console.warn('Не удалось отправить лид в n8n:', e);
+            }
+        }
+
+        /**
+         * =========================================================================
+         * 5. ПАНЕЛЬ НАСТРОЙКИ N8N WEBHOOK
+         * =========================================================================
+         */
+        function openDemoSettings() {
+            document.getElementById('n8n-webhook-input').value = N8N_CONFIG.webhookUrl;
+            const modal = document.getElementById('n8n-settings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDemoSettings() {
+            const modal = document.getElementById('n8n-settings-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveN8nWebhook() {
+            const val = document.getElementById('n8n-webhook-input').value.trim();
+            N8N_CONFIG.webhookUrl = val;
+            try {
+                localStorage.setItem('aura_dent_n8n_webhook', val);
+            } catch (e) {}
+            updateChatModeBadge();
+            closeDemoSettings();
+            showToast(
+                val ? 'n8n Webhook подключен' : 'Включен автономный режим',
+                val ? 'Теперь сообщения из чата и заявки отправляются напрямую в ваш сценарий n8n.' : 'Чат-бот работает на встроенном сценарии записи.'
+            );
+        }
+
+        function resetN8nWebhook() {
+            document.getElementById('n8n-webhook-input').value = '';
+            saveN8nWebhook();
+        }
+
+        function updateChatModeBadge() {
+            const badge = document.getElementById('chat-mode-badge');
+            if (N8N_CONFIG.webhookUrl) {
+                badge.textContent = 'n8n AI-агент подключен';
+            } else {
+                badge.textContent = 'Онлайн · отвечает за 5 сек';
+            }
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
