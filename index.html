@@ -724,7 +724,7 @@
                 <input 
                     type="text" 
                     id="chat-input" 
-                    placeholder="Напишите вопрос (работает через n8n)..." 
+                    placeholder="Напишите вопрос..." 
                     autocomplete="off"
                     class="flex-1 px-3.5 py-2.5 rounded-xl bg-clinic-bg border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal"
                 >
@@ -926,13 +926,6 @@
 
         function initChatBot() {
             updateChatModeBadge();
-            if (N8N_CONFIG.webhookUrl) {
-                addBotMessage(
-                    'Здравствуйте! Я Елена, онлайн-куратор клиники «ДентаПлюс». Чат работает через n8n-агента — напишите ваш вопрос или желаемое время приёма.'
-                );
-            } else {
-                addOfflineNotice();
-            }
         }
 
         function addOfflineNotice() {
