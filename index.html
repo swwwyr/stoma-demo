@@ -216,7 +216,7 @@
     </header>
 
     <main>
-        <!-- 1. ПЕРВЫЙ ЭКРАН (HERO) С ГРАДИЕНТНЫМ ФОНОМ -->
+        <!-- 1. ПЕРВЫЙ ЭКРАН (HERO) -->
         <section class="hero-gradient pt-10 pb-16 md:pt-16 md:pb-24 border-b border-clinic-border/70">
             <div class="max-w-7xl mx-auto px-4 sm:px-6">
                 <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -225,11 +225,11 @@
                             <span class="w-1.5 h-1.5 rounded-full bg-clinic-teal shrink-0"></span>
                             Лечение под микроскопом Carl Zeiss · Гарантия по договору
                         </div>
-                        
+
                         <h1 class="font-display font-bold text-2xl sm:text-4xl lg:text-[44px] text-clinic-slate leading-[1.15] tracking-tight">
                             Стоматология, где план лечения понятен до начала работы
                         </h1>
-                        
+
                         <p class="text-sm sm:text-lg text-clinic-muted leading-relaxed max-w-xl">
                             Проводим точную 3D-диагностику за 20 минут, показываем снимки на экране и фиксируем стоимость каждого этапа в договоре. Без навязанных процедур и боли.
                         </p>
@@ -263,9 +263,9 @@
 
                     <div class="lg:col-span-6 reveal delay-200">
                         <div class="rounded-3xl overflow-hidden bg-clinic-warm shadow-soft border border-clinic-border/70">
-                            <img 
-                                src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" 
-                                alt="Светлый современный кабинет стоматологической клиники ДентаПлюс" 
+                            <img
+                                src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80"
+                                alt="Светлый современный кабинет стоматологической клиники ДентаПлюс"
                                 class="w-full h-[300px] sm:h-[440px] object-cover"
                                 onerror="this.src='https://placehold.co/800x600/E3F0F0/0F6E6E?text=Клиника+ДентаПлюс'"
                             >
@@ -493,8 +493,9 @@
                 <div class="lg:col-span-5 lg:border-l lg:border-clinic-teal/20 lg:pl-10">
                     <h3 class="font-display font-semibold text-lg text-clinic-slate">Проверить обслуживание по ДМС</h3>
                     <form onsubmit="handleQuickDms(event)" class="mt-4 space-y-3">
-                        <input type="text" id="dms-company" required placeholder="Название страховой компании" class="w-full px-4 py-3 rounded-xl bg-clinic-surface border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal">
-                        <input type="tel" id="dms-phone" required placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 rounded-xl bg-clinic-surface border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal">
+                        <input type="text" id="dms-company" required maxlength="120" placeholder="Название страховой компании" class="w-full px-4 py-3 rounded-xl bg-clinic-surface border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal">
+                        <input type="tel" id="dms-phone" required maxlength="30" placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 rounded-xl bg-clinic-surface border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal">
+                        <input type="text" id="dms-hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                         <button type="submit" class="w-full bg-clinic-teal hover:bg-clinic-tealDark text-white text-sm font-medium py-3.5 rounded-xl transition-colors">
                             Запросить согласование
                         </button>
@@ -602,11 +603,11 @@
                         <form onsubmit="handleMainFormSubmit(event)" class="mt-6 grid sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-medium text-clinic-slate mb-1.5">Ваше имя</label>
-                                <input type="text" id="main-name" required placeholder="Например, Анна" class="w-full px-4 py-3 rounded-xl bg-clinic-surface border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal">
+                                <input type="text" id="main-name" required maxlength="80" placeholder="Например, Анна" class="w-full px-4 py-3 rounded-xl bg-clinic-surface border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal">
                             </div>
                             <div>
                                 <label class="block text-xs font-medium text-clinic-slate mb-1.5">Телефон</label>
-                                <input type="tel" id="main-phone" required placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 rounded-xl bg-clinic-surface border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal">
+                                <input type="tel" id="main-phone" required maxlength="30" placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 rounded-xl bg-clinic-surface border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal">
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="block text-xs font-medium text-clinic-slate mb-1.5">Что вас беспокоит или какая услуга интересует?</label>
@@ -619,6 +620,7 @@
                                     <option value="Исправление прикуса (брекеты / элайнеры)">Исправление прикуса (брекеты / элайнеры)</option>
                                 </select>
                             </div>
+                            <input type="text" id="main-hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                             <div class="sm:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <label class="flex items-start gap-2 text-[11px] text-clinic-muted max-w-md cursor-pointer">
                                     <input type="checkbox" required checked class="mt-0.5 rounded border-clinic-border text-clinic-teal focus:ring-clinic-teal shrink-0">
@@ -690,7 +692,7 @@
         </div>
     </footer>
 
-    <!-- ВСТРОЕННЫЙ ЧАТ-БОТ -->
+    <!-- ВСТРОЕННЫЙ ЧАТ-ВИДЖЕТ -->
     <div id="ai-chat-container" class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end">
         <div id="chat-window" class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-[390px] bg-clinic-surface rounded-3xl shadow-2xl border border-clinic-border overflow-hidden flex flex-col transition-all duration-300" style="height: 500px; max-height: 75vh;">
             <div class="bg-clinic-teal text-white px-5 py-4 flex items-center justify-between shrink-0">
@@ -721,10 +723,11 @@
             <div id="chat-messages" class="flex-1 p-4 overflow-y-auto chat-scroll space-y-3 bg-clinic-bg/75 text-sm"></div>
 
             <form onsubmit="handleChatSubmit(event)" class="p-3 bg-clinic-surface border-t border-clinic-border flex items-center gap-2 shrink-0">
-                <input 
-                    type="text" 
-                    id="chat-input" 
-                    placeholder="Напишите вопрос..." 
+                <input
+                    type="text"
+                    id="chat-input"
+                    maxlength="1000"
+                    placeholder="Напишите вопрос..."
                     autocomplete="off"
                     class="flex-1 px-3.5 py-2.5 rounded-xl bg-clinic-bg border border-clinic-border text-sm focus:outline-none focus:border-clinic-teal"
                 >
@@ -757,8 +760,8 @@
 
             <div class="mt-4 space-y-3">
                 <div>
-                    <label class="block text-xs font-medium text-clinic-slate mb-1">n8n Webhook POST URL</label>
-                    <input type="url" id="n8n-webhook-input" placeholder="https://thuederulanar.beget.app/webhook/clinic-chat" class="w-full px-3.5 py-2.5 rounded-xl bg-clinic-bg border border-clinic-border text-xs font-mono focus:outline-none focus:border-clinic-teal">
+                    <label class="block text-xs font-medium text-clinic-slate mb-1">n8n Webhook POST URL (HTTPS)</label>
+                    <input type="url" id="n8n-webhook-input" placeholder="https://api.stoma-demo.ru/api/clinic-chat" class="w-full px-3.5 py-2.5 rounded-xl bg-clinic-bg border border-clinic-border text-xs font-mono focus:outline-none focus:border-clinic-teal">
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-2">
@@ -819,6 +822,30 @@
     </div>
 
     <script>
+        const DEFAULT_N8N_URL = 'https://api.stoma-demo.ru/api/clinic-chat';
+
+        function getInitialWebhookUrl() {
+            try {
+                const saved = localStorage.getItem('aura_dent_n8n_webhook');
+                if (saved !== null) return saved;
+                return DEFAULT_N8N_URL;
+            } catch (e) {
+                return DEFAULT_N8N_URL;
+            }
+        }
+
+        const N8N_CONFIG = {
+            webhookUrl: getInitialWebhookUrl(),
+            online: null,
+            sessionId: 'session_' + Math.random().toString(36).substring(2, 11),
+            lastSendAt: 0,
+            minIntervalMs: 1200
+        };
+
+        const chatState = {
+            bookingData: { service: '', time: '', contact: '' }
+        };
+
         document.addEventListener('DOMContentLoaded', () => {
             const revealElements = document.querySelectorAll('.reveal');
             const observer = new IntersectionObserver((entries) => {
@@ -831,7 +858,7 @@
             }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
             revealElements.forEach(el => observer.observe(el));
-            initChatBot();
+            updateChatModeBadge();
             initCookieBanner();
         });
 
@@ -875,6 +902,24 @@
             });
         });
 
+        function isValidWebhookUrl(url) {
+            if (!url) return false;
+            try {
+                return new URL(url).protocol === 'https:';
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function isValidPhone(phone) {
+            const digits = String(phone || '').replace(/\D/g, '');
+            return digits.length >= 10 && digits.length <= 15;
+        }
+
+        function makeRequestId() {
+            return 'req_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        }
+
         function showToast(title, text) {
             const toast = document.getElementById('toast-notification');
             document.getElementById('toast-title').textContent = title;
@@ -885,9 +930,15 @@
 
         function handleMainFormSubmit(e) {
             e.preventDefault();
-            const name = document.getElementById('main-name').value;
-            const phone = document.getElementById('main-phone').value;
+            if (document.getElementById('main-hp').value) return;
+            const name = document.getElementById('main-name').value.trim();
+            const phone = document.getElementById('main-phone').value.trim();
             const service = document.getElementById('main-service').value;
+
+            if (name.length < 2 || !isValidPhone(phone)) {
+                showToast('Проверьте данные', 'Укажите имя и корректный номер телефона.');
+                return;
+            }
 
             sendLeadToN8n({ type: 'footer_form', name, phone, service });
             e.target.reset();
@@ -896,42 +947,18 @@
 
         function handleQuickDms(e) {
             e.preventDefault();
-            const company = document.getElementById('dms-company').value;
-            const phone = document.getElementById('dms-phone').value;
+            if (document.getElementById('dms-hp').value) return;
+            const company = document.getElementById('dms-company').value.trim();
+            const phone = document.getElementById('dms-phone').value.trim();
+
+            if (!company || !isValidPhone(phone)) {
+                showToast('Проверьте данные', 'Укажите страховую компанию и корректный телефон.');
+                return;
+            }
+
+            sendLeadToN8n({ type: 'dms_check', company, phone });
             e.target.reset();
             showToast('Запрос по ДМС отправлен', `Проверяем программу «${company}» и свяжемся по номеру ${phone}.`);
-        }
-
-        const DEFAULT_N8N_URL = 'https://api.stoma-demo.ru/api/clinic-chat';
-
-        function getInitialWebhookUrl() {
-            try {
-                const saved = localStorage.getItem('aura_dent_n8n_webhook');
-                if (saved !== null) return saved;
-                return DEFAULT_N8N_URL;
-            } catch (e) {
-                return DEFAULT_N8N_URL;
-            }
-        }
-
-        const N8N_CONFIG = {
-            webhookUrl: getInitialWebhookUrl(),
-            online: null,
-            sessionId: 'session_' + Math.random().toString(36).substring(2, 11)
-        };
-
-        const chatState = {
-            bookingData: { service: '', time: '', contact: '' }
-        };
-
-        function initChatBot() {
-            updateChatModeBadge();
-        }
-
-        function addOfflineNotice() {
-            addBotMessage(
-                'AI-агент (n8n) сейчас не подключён, поэтому автоответы отключены.<br>Для записи оставьте заявку в форме выше или позвоните по телефону <strong>+7 (495) 123-45-67</strong>.'
-            );
         }
 
         function toggleChatWidget() {
@@ -948,11 +975,8 @@
         }
 
         function startChatBooking(preselectedService) {
-            const win = document.getElementById('chat-window');
-            win.classList.remove('hidden');
-            const text = preselectedService ? `Хочу записаться: ${preselectedService}` : 'Хочу записаться на приём';
             chatState.bookingData.service = preselectedService || '';
-            processUserMessage(text);
+            openChatWidget(preselectedService ? `Хочу записаться: ${preselectedService}` : 'Хочу записаться на приём');
         }
 
         function handleChatSubmit(e) {
@@ -960,6 +984,9 @@
             const input = document.getElementById('chat-input');
             const text = input.value.trim();
             if (!text) return;
+            const now = Date.now();
+            if (now - N8N_CONFIG.lastSendAt < N8N_CONFIG.minIntervalMs) return;
+            N8N_CONFIG.lastSendAt = now;
             input.value = '';
             processUserMessage(text);
         }
@@ -968,16 +995,41 @@
             const container = document.getElementById('chat-messages');
             const wrapper = document.createElement('div');
             wrapper.className = 'flex justify-end';
-            wrapper.innerHTML = `<div class="bg-clinic-teal text-white px-4 py-2.5 rounded-2xl rounded-tr-sm max-w-[82%] leading-relaxed shadow-sm">${escapeHtml(text)}</div>`;
+            const bubble = document.createElement('div');
+            bubble.className = 'bg-clinic-teal text-white px-4 py-2.5 rounded-2xl rounded-tr-sm max-w-[82%] leading-relaxed shadow-sm whitespace-pre-line';
+            bubble.textContent = String(text ?? '');
+            wrapper.appendChild(bubble);
             container.appendChild(wrapper);
             container.scrollTop = container.scrollHeight;
+        }
+
+        // Безопасный рендер ответа модели: без сырого innerHTML, с переносами и **жирным** текстом
+        function renderSafeRichText(target, rawText) {
+            target.textContent = '';
+            const text = String(rawText ?? '');
+            const parts = text.split(/(\*\*[^*\n]+\*\*|\n)/g);
+            parts.forEach(part => {
+                if (!part) return;
+                if (part === '\n') {
+                    target.appendChild(document.createElement('br'));
+                } else if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+                    const strong = document.createElement('strong');
+                    strong.textContent = part.slice(2, -2);
+                    target.appendChild(strong);
+                } else {
+                    target.appendChild(document.createTextNode(part));
+                }
+            });
         }
 
         function addBotMessage(text) {
             const container = document.getElementById('chat-messages');
             const wrapper = document.createElement('div');
             wrapper.className = 'flex justify-start';
-            wrapper.innerHTML = `<div class="bg-clinic-surface text-clinic-slate border border-clinic-border px-4 py-3 rounded-2xl rounded-tl-sm max-w-[85%] leading-relaxed shadow-sm">${text}</div>`;
+            const bubble = document.createElement('div');
+            bubble.className = 'bg-clinic-surface text-clinic-slate border border-clinic-border px-4 py-3 rounded-2xl rounded-tl-sm max-w-[85%] leading-relaxed shadow-sm';
+            renderSafeRichText(bubble, text);
+            wrapper.appendChild(bubble);
             container.appendChild(wrapper);
             container.scrollTop = container.scrollHeight;
         }
@@ -1006,10 +1058,10 @@
         async function processUserMessage(userText) {
             addUserMessage(userText);
 
-            if (!N8N_CONFIG.webhookUrl) {
+            if (!isValidWebhookUrl(N8N_CONFIG.webhookUrl)) {
                 N8N_CONFIG.online = false;
                 updateChatModeBadge();
-                addOfflineNotice();
+                addBotMessage('AI-агент (n8n) сейчас не подключён, поэтому автоответы отключены.\nДля записи оставьте заявку в форме выше или позвоните по телефону **+7 (495) 123-45-67**.');
                 return;
             }
 
@@ -1019,11 +1071,12 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
+                        requestId: makeRequestId(),
                         sessionId: N8N_CONFIG.sessionId,
-                        message: userText,
+                        message: userText.slice(0, 1000),
                         leadData: chatState.bookingData,
                         timestamp: new Date().toISOString(),
-                        source: 'dentaplus_web_widget'
+                        source: 'stoma_demo_web_widget'
                     })
                 });
 
@@ -1032,14 +1085,13 @@
                 if (!response.ok) {
                     N8N_CONFIG.online = false;
                     updateChatModeBadge();
-                    addBotMessage(
-                        `Нет доступа к n8n (статус ${response.status}). Автоответчик отключён — запишитесь через форму на странице или по телефону <strong>+7 (495) 123-45-67</strong>.`
-                    );
+                    addBotMessage(`Нет доступа к n8n (статус ${response.status}). Автоответчик отключён — запишитесь через форму на странице или по телефону **+7 (495) 123-45-67**.`);
                     return;
                 }
 
                 const data = await response.json();
-                const replyText = data.reply || data.output || data.text;
+                const rawReply = data?.reply ?? data?.output ?? data?.text;
+                const replyText = typeof rawReply === 'string' ? rawReply.slice(0, 4000) : '';
                 if (!replyText) {
                     addBotMessage('n8n вернул пустой ответ. Попробуйте позже или оставьте заявку в форме на странице.');
                     return;
@@ -1052,20 +1104,19 @@
                 removeTypingIndicator();
                 N8N_CONFIG.online = false;
                 updateChatModeBadge();
-                addBotMessage(
-                    'Не удалось подключиться к n8n. Чтобы не выдавать некорректные ответы, бот не отвечает. Позвоните <strong>+7 (495) 123-45-67</strong> или отправьте заявку в форме.'
-                );
+                addBotMessage('Не удалось подключиться к n8n. Чтобы не выдавать некорректные ответы, бот не отвечает. Позвоните **+7 (495) 123-45-67** или отправьте заявку в форме.');
             }
         }
 
         async function sendLeadToN8n(payload) {
-            if (!N8N_CONFIG.webhookUrl) return;
+            if (!isValidWebhookUrl(N8N_CONFIG.webhookUrl)) return;
             try {
                 await fetch(N8N_CONFIG.webhookUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         event: 'new_lead',
+                        requestId: makeRequestId(),
                         sessionId: N8N_CONFIG.sessionId,
                         ...payload,
                         createdAt: new Date().toISOString()
@@ -1091,6 +1142,10 @@
 
         function saveN8nWebhook() {
             const val = document.getElementById('n8n-webhook-input').value.trim();
+            if (val && !isValidWebhookUrl(val)) {
+                showToast('Некорректный URL', 'Используйте адрес с https://');
+                return;
+            }
             N8N_CONFIG.webhookUrl = val;
             N8N_CONFIG.online = null;
             try { localStorage.setItem('aura_dent_n8n_webhook', val); } catch (e) {}
@@ -1167,12 +1222,6 @@
             const modal = document.getElementById('legal-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-        }
-
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
         }
     </script>
 </body>
