@@ -56,14 +56,12 @@
             max-width: 100%;
         }
 
-        /* Лёгкий градиент для верхней шапки с переходами */
         .header-gradient {
             background:
                 linear-gradient(90deg, rgba(15, 110, 110, 0.09) 0%, rgba(244, 249, 249, 0.92) 50%, rgba(15, 110, 110, 0.07) 100%),
                 linear-gradient(180deg, #EFF6F6 0%, #E6F0F0 100%);
         }
 
-        /* Чуть смягчённый градиент для первого экрана */
         .hero-gradient {
             background:
                 radial-gradient(circle at 12% 18%, rgba(15, 110, 110, 0.20) 0%, transparent 48%),
@@ -72,7 +70,6 @@
                 linear-gradient(180deg, #E2EFEF 0%, #EDF5F5 58%, #F4F8F8 100%);
         }
 
-        /* Лёгкий градиент для блока «Почему пациенты рекомендуют нас близким» */
         .approach-gradient {
             background:
                 radial-gradient(circle at 18% 0%, rgba(15, 110, 110, 0.10) 0%, transparent 50%),
@@ -80,7 +77,6 @@
                 linear-gradient(180deg, #F5FAFA 0%, #ECF4F4 100%);
         }
 
-        /* Лёгкий градиент для блока «Популярные услуги клиники» */
         .services-gradient {
             background:
                 radial-gradient(circle at 86% 12%, rgba(15, 110, 110, 0.09) 0%, transparent 48%),
@@ -88,17 +84,11 @@
                 linear-gradient(180deg, #EEF5F5 0%, #F5F9F9 52%, #EBF2F2 100%);
         }
 
-        /* Лёгкий градиент для блока контактов и записи */
         .contacts-gradient {
             background:
                 radial-gradient(circle at 14% 20%, rgba(15, 110, 110, 0.10) 0%, transparent 48%),
                 radial-gradient(circle at 86% 80%, rgba(20, 130, 130, 0.08) 0%, transparent 50%),
                 linear-gradient(180deg, #F3F8F8 0%, #E7F0F0 100%);
-        }
-
-        /* Единый лёгкий оттенок для чередующихся секций */
-        .section-tint {
-            background: linear-gradient(180deg, #F7FBFB 0%, #F1F6F6 100%);
         }
 
         .dms-tint {
@@ -154,7 +144,7 @@
             <div class="flex items-center space-x-5">
                 <a href="#dms" class="hover:text-clinic-teal transition-colors">Работаем по ДМС</a>
                 <a href="#contacts" class="hover:text-clinic-teal transition-colors">Налоговый вычет 13%</a>
-                <button onclick="openDemoSettings()" class="text-clinic-teal font-medium hover:underline flex items-center gap-1.5" title="Настройка вебхука n8n">
+                <button type="button" onclick="openDemoSettings()" class="text-clinic-teal font-medium hover:underline flex items-center gap-1.5" title="Настройка вебхука n8n">
                     <span id="top-n8n-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     n8n / CRM статус
                 </button>
@@ -193,10 +183,10 @@
                     <span class="font-display font-semibold text-base text-clinic-slate hover:text-clinic-teal transition-colors whitespace-nowrap">+7 (495) 123-45-67</span>
                     <span class="text-xs text-clinic-muted whitespace-nowrap">Перезвоним за 2 минуты</span>
                 </a>
-                <button onclick="startChatBooking()" class="bg-clinic-teal hover:bg-clinic-tealDark text-white text-xs sm:text-sm font-medium px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl transition-all shadow-sm hover:shadow active:scale-[0.99] whitespace-nowrap shrink-0">
+                <button type="button" onclick="startChatBooking()" class="bg-clinic-teal hover:bg-clinic-tealDark text-white text-xs sm:text-sm font-medium px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl transition-all shadow-sm hover:shadow active:scale-[0.99] whitespace-nowrap shrink-0">
                     Записаться
                 </button>
-                <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-xl border border-clinic-border text-clinic-slate hover:bg-clinic-surface shrink-0" aria-label="Открыть меню">
+                <button id="mobile-menu-btn" type="button" class="xl:hidden p-2 rounded-xl border border-clinic-border text-clinic-slate hover:bg-clinic-surface shrink-0" aria-label="Открыть меню">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
             </div>
@@ -210,7 +200,7 @@
             <a href="#contacts" class="block py-1.5 text-sm font-medium text-clinic-slate">Контакты</a>
             <div class="pt-2.5 border-t border-clinic-border flex items-center justify-between gap-2">
                 <a href="tel:+74951234567" class="font-semibold text-sm text-clinic-teal">+7 (495) 123-45-67</a>
-                <button onclick="openChatWidget()" class="text-xs bg-clinic-tealLight text-clinic-teal px-3 py-1.5 rounded-lg font-medium">Чат-помощник</button>
+                <button type="button" onclick="openChatWidget()" class="text-xs bg-clinic-tealLight text-clinic-teal px-3 py-1.5 rounded-lg font-medium">Чат-помощник</button>
             </div>
         </div>
     </header>
@@ -235,11 +225,11 @@
                         </p>
 
                         <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                            <button onclick="openChatWidget()" class="bg-clinic-teal hover:bg-clinic-tealDark text-white font-medium px-6 py-3.5 sm:px-7 sm:py-4 rounded-xl transition-all shadow-soft flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <button type="button" onclick="openChatWidget()" class="bg-clinic-teal hover:bg-clinic-tealDark text-white font-medium px-6 py-3.5 sm:px-7 sm:py-4 rounded-xl transition-all shadow-soft flex items-center justify-center gap-2 text-sm sm:text-base">
                                 <span>Записаться на приём</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                             </button>
-                            <button onclick="openChatWidget('Помогите рассчитать стоимость лечения')" class="bg-clinic-surface/90 hover:bg-clinic-surface text-clinic-slate border border-clinic-border font-medium px-5 py-3.5 sm:px-6 sm:py-4 rounded-xl transition-all flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <button type="button" onclick="openChatWidget('Помогите рассчитать стоимость лечения')" class="bg-clinic-surface/90 hover:bg-clinic-surface text-clinic-slate border border-clinic-border font-medium px-5 py-3.5 sm:px-6 sm:py-4 rounded-xl transition-all flex items-center justify-center gap-2 text-sm sm:text-base">
                                 <svg class="w-5 h-5 text-clinic-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                                 <span>Спросить онлайн-куратора</span>
                             </button>
@@ -316,160 +306,283 @@
             </div>
         </section>
 
-        <!-- 3. УСЛУГИ И ПРАЙС -->
-        <section id="services" class="services-gradient py-14 md:py-24">
+        <!-- 3. УСЛУГИ И ПРАЙС (редакционный список + sticky-инспектор) -->
+        <section id="services" class="services-gradient py-16 md:py-24">
             <div class="max-w-7xl mx-auto px-4 sm:px-6">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 reveal">
                     <div>
-                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-clinic-slate">
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-clinic-slate tracking-tight">
                             Популярные услуги клиники
                         </h2>
                     </div>
-                    <p class="text-sm text-clinic-muted max-w-md">
-                        Указана итоговая стоимость «под ключ», включающая анестезию, стерильный набор и работу врача.
+                    <p class="text-sm text-clinic-muted max-w-md lg:text-right">
+                        Итоговая стоимость «под ключ»: анестезия, стерильный набор и работа врача.
                     </p>
                 </div>
 
-                <div class="flex flex-wrap gap-2 mt-6 sm:mt-8 reveal" id="service-tabs">
-                    <button data-category="all" class="tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-clinic-teal text-white transition-all">Все направления</button>
-                    <button data-category="therapy" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-clinic-surface text-clinic-slate border border-clinic-border hover:border-clinic-teal transition-all">Терапия и гигиена</button>
-                    <button data-category="implant" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-clinic-surface text-clinic-slate border border-clinic-border hover:border-clinic-teal transition-all">Имплантация и хирургия</button>
-                    <button data-category="ortho" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-clinic-surface text-clinic-slate border border-clinic-border hover:border-clinic-teal transition-all">Ортопедия и виниры</button>
-                    <button data-category="aligners" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-clinic-surface text-clinic-slate border border-clinic-border hover:border-clinic-teal transition-all">Исправление прикуса</button>
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mt-8 pb-3 border-b border-clinic-border reveal" id="service-tabs">
+                    <button type="button" data-category="all" class="tab-btn active relative pb-3 -mb-[13px] text-xs sm:text-sm font-semibold text-clinic-teal border-b-2 border-clinic-teal transition-colors">
+                        Все направления
+                    </button>
+                    <button type="button" data-category="therapy" class="tab-btn relative pb-3 -mb-[13px] text-xs sm:text-sm font-medium text-clinic-muted hover:text-clinic-slate border-b-2 border-transparent transition-colors">
+                        Терапия и гигиена
+                    </button>
+                    <button type="button" data-category="implant" class="tab-btn relative pb-3 -mb-[13px] text-xs sm:text-sm font-medium text-clinic-muted hover:text-clinic-slate border-b-2 border-transparent transition-colors">
+                        Имплантация и хирургия
+                    </button>
+                    <button type="button" data-category="ortho" class="tab-btn relative pb-3 -mb-[13px] text-xs sm:text-sm font-medium text-clinic-muted hover:text-clinic-slate border-b-2 border-transparent transition-colors">
+                        Ортопедия и виниры
+                    </button>
+                    <button type="button" data-category="aligners" class="tab-btn relative pb-3 -mb-[13px] text-xs sm:text-sm font-medium text-clinic-muted hover:text-clinic-slate border-b-2 border-transparent transition-colors">
+                        Исправление прикуса
+                    </button>
                 </div>
 
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8" id="services-grid">
-                    <div class="service-card bg-clinic-surface rounded-2xl p-6 border border-clinic-border shadow-card flex flex-col justify-between reveal" data-cat="therapy">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3 text-xs text-clinic-muted">
-                                <span class="font-medium text-clinic-teal">Профилактика</span>
-                                <span>60 минут</span>
+                <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 mt-6 items-start">
+                    <div class="lg:col-span-8 divide-y divide-clinic-border border-b border-clinic-border" id="services-grid">
+                        <article
+                            class="service-card group py-5 sm:py-6 transition-colors hover:bg-white/45 px-2 sm:px-3 -mx-2 sm:-mx-3 rounded-xl cursor-pointer"
+                            data-cat="therapy"
+                            data-index="01"
+                            data-tag="Профилактика · 60 минут"
+                            data-title="Комплексная гигиена AirFlow Prophylaxis"
+                            data-price="от 4 500 ₽"
+                            data-desc="Бережное удаление налёта и камня тёплой водой с порошком эритритола, полировка и укрепление эмали."
+                            data-booking="Комплексная гигиена AirFlow + ультразвук (от 4 500 ₽)"
+                            onclick="selectServicePreview(this)"
+                        >
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
+                                <div class="flex items-baseline gap-3 sm:gap-4 min-w-0">
+                                    <span class="font-mono text-xs text-clinic-muted/80 shrink-0">01</span>
+                                    <div class="min-w-0">
+                                        <h3 class="font-display font-semibold text-base sm:text-lg text-clinic-slate group-hover:text-clinic-teal transition-colors">
+                                            Комплексная гигиена AirFlow Prophylaxis
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-clinic-muted mt-1 line-clamp-2">
+                                            Тёплая вода с эритритолом, ультразвук, полировка и реминерализация.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between sm:justify-end gap-4 pl-7 sm:pl-0 shrink-0">
+                                    <span class="font-display font-bold text-base sm:text-lg text-clinic-slate whitespace-nowrap">от 4 500 ₽</span>
+                                    <button
+                                        type="button"
+                                        onclick="event.stopPropagation(); startChatBooking('Комплексная гигиена AirFlow + ультразвук (от 4 500 ₽)')"
+                                        class="text-xs sm:text-sm font-medium text-clinic-teal hover:text-clinic-tealDark underline underline-offset-4 decoration-clinic-teal/40 hover:decoration-clinic-teal whitespace-nowrap"
+                                    >
+                                        Записаться →
+                                    </button>
+                                </div>
                             </div>
-                            <h3 class="font-display font-semibold text-lg text-clinic-slate">Комплексная гигиена AirFlow Prophylaxis</h3>
-                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
-                                Бережное удаление налёта и камня тёплой водой с порошком эритритола, полировка и укрепление эмали.
-                            </p>
-                        </div>
-                        <div class="pt-5 mt-6 border-t border-clinic-border flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-clinic-muted block">Стоимость</span>
-                                <span class="font-display font-bold text-lg text-clinic-slate">от 4 500 ₽</span>
+                        </article>
+
+                        <article
+                            class="service-card group py-5 sm:py-6 transition-colors hover:bg-white/45 px-2 sm:px-3 -mx-2 sm:-mx-3 rounded-xl cursor-pointer"
+                            data-cat="therapy"
+                            data-index="02"
+                            data-tag="Терапия · анестезия + пломба"
+                            data-title="Лечение кариеса под контролем оптики"
+                            data-price="от 5 500 ₽"
+                            data-desc="Бережное лечение с местной анестезией, изоляцией и восстановлением анатомии зуба световой пломбой."
+                            data-booking="Лечение кариеса (от 5 500 ₽)"
+                            onclick="selectServicePreview(this)"
+                        >
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
+                                <div class="flex items-baseline gap-3 sm:gap-4 min-w-0">
+                                    <span class="font-mono text-xs text-clinic-muted/80 shrink-0">02</span>
+                                    <div class="min-w-0">
+                                        <h3 class="font-display font-semibold text-base sm:text-lg text-clinic-slate group-hover:text-clinic-teal transition-colors">
+                                            Лечение кариеса под контролем оптики
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-clinic-muted mt-1 line-clamp-2">
+                                            Анестезия, препарирование в щадящем режиме и светоотверждаемая реставрация.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between sm:justify-end gap-4 pl-7 sm:pl-0 shrink-0">
+                                    <span class="font-display font-bold text-base sm:text-lg text-clinic-slate whitespace-nowrap">от 5 500 ₽</span>
+                                    <button
+                                        type="button"
+                                        onclick="event.stopPropagation(); startChatBooking('Лечение кариеса (от 5 500 ₽)')"
+                                        class="text-xs sm:text-sm font-medium text-clinic-teal hover:text-clinic-tealDark underline underline-offset-4 decoration-clinic-teal/40 hover:decoration-clinic-teal whitespace-nowrap"
+                                    >
+                                        Записаться →
+                                    </button>
+                                </div>
                             </div>
-                            <button onclick="startChatBooking('Комплексная гигиена AirFlow + ультразвук (от 4 500 ₽)')" class="px-4 py-2 rounded-xl bg-clinic-tealLight hover:bg-clinic-teal hover:text-white text-clinic-slate text-sm font-medium transition-colors">
-                                Записаться
-                            </button>
-                        </div>
+                        </article>
+
+                        <article
+                            class="service-card group py-5 sm:py-6 transition-colors hover:bg-white/45 px-2 sm:px-3 -mx-2 sm:-mx-3 rounded-xl cursor-pointer"
+                            data-cat="implant"
+                            data-index="03"
+                            data-tag="Имплантация · Osstem / Straumann"
+                            data-title="Имплантация «под ключ»"
+                            data-price="от 35 000 ₽"
+                            data-desc="Установка дентального имплантата проверенных систем Osstem или Straumann с 3D-навигацией и понятным планом."
+                            data-booking="Имплантация «под ключ» (от 35 000 ₽)"
+                            onclick="selectServicePreview(this)"
+                        >
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
+                                <div class="flex items-baseline gap-3 sm:gap-4 min-w-0">
+                                    <span class="font-mono text-xs text-clinic-muted/80 shrink-0">03</span>
+                                    <div class="min-w-0">
+                                        <h3 class="font-display font-semibold text-base sm:text-lg text-clinic-slate group-hover:text-clinic-teal transition-colors">
+                                            Имплантация «под ключ»
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-clinic-muted mt-1 line-clamp-2">
+                                            Системы Osstem или Straumann, протокол приживления и фиксация в смете.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between sm:justify-end gap-4 pl-7 sm:pl-0 shrink-0">
+                                    <span class="font-display font-bold text-base sm:text-lg text-clinic-slate whitespace-nowrap">от 35 000 ₽</span>
+                                    <button
+                                        type="button"
+                                        onclick="event.stopPropagation(); startChatBooking('Имплантация «под ключ» (от 35 000 ₽)')"
+                                        class="text-xs sm:text-sm font-medium text-clinic-teal hover:text-clinic-tealDark underline underline-offset-4 decoration-clinic-teal/40 hover:decoration-clinic-teal whitespace-nowrap"
+                                    >
+                                        Записаться →
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article
+                            class="service-card group py-5 sm:py-6 transition-colors hover:bg-white/45 px-2 sm:px-3 -mx-2 sm:-mx-3 rounded-xl cursor-pointer"
+                            data-cat="ortho"
+                            data-index="04"
+                            data-tag="Ортопедия · диоксид циркония"
+                            data-title="Коронка из диоксида циркония"
+                            data-price="от 22 000 ₽"
+                            data-desc="Прочная и эстетичная коронка собственной лаборатории с точной посадкой и подбором оттенка."
+                            data-booking="Коронка из диоксида циркония (от 22 000 ₽)"
+                            onclick="selectServicePreview(this)"
+                        >
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
+                                <div class="flex items-baseline gap-3 sm:gap-4 min-w-0">
+                                    <span class="font-mono text-xs text-clinic-muted/80 shrink-0">04</span>
+                                    <div class="min-w-0">
+                                        <h3 class="font-display font-semibold text-base sm:text-lg text-clinic-slate group-hover:text-clinic-teal transition-colors">
+                                            Коронка из диоксида циркония
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-clinic-muted mt-1 line-clamp-2">
+                                            Цифровое сканирование без слепочной массы и естественная прозрачность.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between sm:justify-end gap-4 pl-7 sm:pl-0 shrink-0">
+                                    <span class="font-display font-bold text-base sm:text-lg text-clinic-slate whitespace-nowrap">от 22 000 ₽</span>
+                                    <button
+                                        type="button"
+                                        onclick="event.stopPropagation(); startChatBooking('Коронка из диоксида циркония (от 22 000 ₽)')"
+                                        class="text-xs sm:text-sm font-medium text-clinic-teal hover:text-clinic-tealDark underline underline-offset-4 decoration-clinic-teal/40 hover:decoration-clinic-teal whitespace-nowrap"
+                                    >
+                                        Записаться →
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article
+                            class="service-card group py-5 sm:py-6 transition-colors hover:bg-white/45 px-2 sm:px-3 -mx-2 sm:-mx-3 rounded-xl cursor-pointer"
+                            data-cat="aligners"
+                            data-index="05"
+                            data-tag="Ортодонтия · 3D-прогноз улыбки"
+                            data-title="Прозрачные элайнеры FlexiLigner"
+                            data-price="от 165 000 ₽"
+                            data-desc="Незаметное выравнивание зубов без брекетов. Финальный результат виден на 3D-модели до начала лечения."
+                            data-booking="Консультация ортодонта по элайнерам"
+                            onclick="selectServicePreview(this)"
+                        >
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
+                                <div class="flex items-baseline gap-3 sm:gap-4 min-w-0">
+                                    <span class="font-mono text-xs text-clinic-muted/80 shrink-0">05</span>
+                                    <div class="min-w-0">
+                                        <h3 class="font-display font-semibold text-base sm:text-lg text-clinic-slate group-hover:text-clinic-teal transition-colors">
+                                            Прозрачные элайнеры FlexiLigner
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-clinic-muted mt-1 line-clamp-2">
+                                            Кейс «под ключ» с цифровым планированием и контрольными визитами.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between sm:justify-end gap-4 pl-7 sm:pl-0 shrink-0">
+                                    <span class="font-display font-bold text-base sm:text-lg text-clinic-slate whitespace-nowrap">от 165 000 ₽</span>
+                                    <button
+                                        type="button"
+                                        onclick="event.stopPropagation(); startChatBooking('Консультация ортодонта по элайнерам')"
+                                        class="text-xs sm:text-sm font-medium text-clinic-teal hover:text-clinic-tealDark underline underline-offset-4 decoration-clinic-teal/40 hover:decoration-clinic-teal whitespace-nowrap"
+                                    >
+                                        Записаться →
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article
+                            class="service-card group py-5 sm:py-6 transition-colors hover:bg-white/45 px-2 sm:px-3 -mx-2 sm:-mx-3 rounded-xl cursor-pointer"
+                            data-cat="implant"
+                            data-index="06"
+                            data-tag="Хирургия · с анестезией"
+                            data-title="Удаление зуба / зуба мудрости"
+                            data-price="от 3 500 ₽"
+                            data-desc="Атравматичное удаление простого или ретинированного зуба мудрости с протоколом заживления."
+                            data-booking="Удаление зуба (от 3 500 ₽ / сложное от 7 000 ₽)"
+                            onclick="selectServicePreview(this)"
+                        >
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
+                                <div class="flex items-baseline gap-3 sm:gap-4 min-w-0">
+                                    <span class="font-mono text-xs text-clinic-muted/80 shrink-0">06</span>
+                                    <div class="min-w-0">
+                                        <h3 class="font-display font-semibold text-base sm:text-lg text-clinic-slate group-hover:text-clinic-teal transition-colors">
+                                            Удаление зуба / зуба мудрости
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-clinic-muted mt-1 line-clamp-2">
+                                            Сложное удаление от 7 000 ₽, контроль лунки и рекомендации хирурга.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between sm:justify-end gap-4 pl-7 sm:pl-0 shrink-0">
+                                    <span class="font-display font-bold text-base sm:text-lg text-clinic-slate whitespace-nowrap">от 3 500 ₽</span>
+                                    <button
+                                        type="button"
+                                        onclick="event.stopPropagation(); startChatBooking('Удаление зуба (от 3 500 ₽ / сложное от 7 000 ₽)')"
+                                        class="text-xs sm:text-sm font-medium text-clinic-teal hover:text-clinic-tealDark underline underline-offset-4 decoration-clinic-teal/40 hover:decoration-clinic-teal whitespace-nowrap"
+                                    >
+                                        Записаться →
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
                     </div>
 
-                    <div class="service-card bg-clinic-surface rounded-2xl p-6 border border-clinic-border shadow-card flex flex-col justify-between reveal delay-100" data-cat="therapy">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3 text-xs text-clinic-muted">
-                                <span class="font-medium text-clinic-teal">Терапия</span>
-                                <span>анестезия + пломба</span>
-                            </div>
-                            <h3 class="font-display font-semibold text-lg text-clinic-slate">Лечение кариеса (с анестезией и световой пломбой)</h3>
-                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
-                                Бережное лечение с местной анестезией и восстановлением анатомии зуба световой пломбой.
-                            </p>
+                    <aside class="hidden lg:block lg:col-span-4 sticky top-28 border-l border-clinic-teal/25 pl-8 py-2 reveal delay-100">
+                        <div class="flex items-center justify-between text-xs font-mono text-clinic-muted">
+                            <span id="preview-index">№ 01</span>
+                            <span id="preview-tag" class="text-clinic-teal font-sans font-medium">Профилактика · 60 минут</span>
                         </div>
-                        <div class="pt-5 mt-6 border-t border-clinic-border flex items-center justify-between">
+                        <h3 id="preview-title" class="font-display font-bold text-2xl text-clinic-slate mt-3 leading-snug">
+                            Комплексная гигиена AirFlow Prophylaxis
+                        </h3>
+                        <p id="preview-desc" class="text-sm text-clinic-muted mt-3 leading-relaxed">
+                            Бережное удаление налёта и камня тёплой водой с порошком эритритола, полировка и укрепление эмали.
+                        </p>
+                        <div class="mt-6 pt-5 border-t border-clinic-border flex items-end justify-between gap-4">
                             <div>
-                                <span class="text-xs text-clinic-muted block">Стоимость</span>
-                                <span class="font-display font-bold text-lg text-clinic-slate">от 5 500 ₽</span>
+                                <span class="text-xs text-clinic-muted block">Ориентир</span>
+                                <span id="preview-price" class="font-display font-bold text-2xl text-clinic-slate">от 4 500 ₽</span>
                             </div>
-                            <button onclick="startChatBooking('Лечение кариеса (от 5 500 ₽)')" class="px-4 py-2 rounded-xl bg-clinic-tealLight hover:bg-clinic-teal hover:text-white text-clinic-slate text-sm font-medium transition-colors">
-                                Записаться
+                            <button
+                                id="preview-cta"
+                                type="button"
+                                onclick="startChatBooking('Комплексная гигиена AirFlow + ультразвук (от 4 500 ₽)')"
+                                class="bg-clinic-teal hover:bg-clinic-tealDark text-white text-sm font-medium px-5 py-3 rounded-xl transition-colors"
+                            >
+                                Подобрать окно
                             </button>
                         </div>
-                    </div>
-
-                    <div class="service-card bg-clinic-surface rounded-2xl p-6 border border-clinic-border shadow-card flex flex-col justify-between reveal delay-200" data-cat="implant">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3 text-xs text-clinic-muted">
-                                <span class="font-medium text-clinic-teal">Имплантация</span>
-                                <span>Osstem / Straumann</span>
-                            </div>
-                            <h3 class="font-display font-semibold text-lg text-clinic-slate">Имплантация «под ключ»</h3>
-                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
-                                Установка дентального имплантата проверенных систем Osstem или Straumann с понятным планом лечения.
-                            </p>
-                        </div>
-                        <div class="pt-5 mt-6 border-t border-clinic-border flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-clinic-muted block">Стоимость</span>
-                                <span class="font-display font-bold text-lg text-clinic-slate">от 35 000 ₽</span>
-                            </div>
-                            <button onclick="startChatBooking('Имплантация «под ключ» (от 35 000 ₽)')" class="px-4 py-2 rounded-xl bg-clinic-tealLight hover:bg-clinic-teal hover:text-white text-clinic-slate text-sm font-medium transition-colors">
-                                Записаться
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="service-card bg-clinic-surface rounded-2xl p-6 border border-clinic-border shadow-card flex flex-col justify-between reveal" data-cat="ortho">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3 text-xs text-clinic-muted">
-                                <span class="font-medium text-clinic-teal">Ортопедия</span>
-                                <span>диоксид циркония</span>
-                            </div>
-                            <h3 class="font-display font-semibold text-lg text-clinic-slate">Коронка из диоксида циркония</h3>
-                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
-                                Прочная и эстетичная коронка с точной посадкой и естественным оттенком под цвет ваших зубов.
-                            </p>
-                        </div>
-                        <div class="pt-5 mt-6 border-t border-clinic-border flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-clinic-muted block">Стоимость</span>
-                                <span class="font-display font-bold text-lg text-clinic-slate">от 22 000 ₽</span>
-                            </div>
-                            <button onclick="startChatBooking('Коронка из диоксида циркония (от 22 000 ₽)')" class="px-4 py-2 rounded-xl bg-clinic-tealLight hover:bg-clinic-teal hover:text-white text-clinic-slate text-sm font-medium transition-colors">
-                                Записаться
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="service-card bg-clinic-surface rounded-2xl p-6 border border-clinic-border shadow-card flex flex-col justify-between reveal delay-100" data-cat="aligners">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3 text-xs text-clinic-muted">
-                                <span class="font-medium text-clinic-teal">Ортодонтия</span>
-                                <span>3D-прогноз улыбки</span>
-                            </div>
-                            <h3 class="font-display font-semibold text-lg text-clinic-slate">Прозрачные элайнеры FlexiLigner</h3>
-                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
-                                Незаметное выравнивание зубов без брекетов и ограничений в еде. Вы увидите финальный результат на 3D-модели до старта.
-                            </p>
-                        </div>
-                        <div class="pt-5 mt-6 border-t border-clinic-border flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-clinic-muted block">Кейс «под ключ»</span>
-                                <span class="font-display font-bold text-lg text-clinic-slate">от 165 000 ₽</span>
-                            </div>
-                            <button onclick="startChatBooking('Консультация ортодонта по элайнерам')" class="px-4 py-2 rounded-xl bg-clinic-tealLight hover:bg-clinic-teal hover:text-white text-clinic-slate text-sm font-medium transition-colors">
-                                Записаться
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="service-card bg-clinic-surface rounded-2xl p-6 border border-clinic-border shadow-card flex flex-col justify-between reveal delay-200" data-cat="implant">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3 text-xs text-clinic-muted">
-                                <span class="font-medium text-clinic-teal">Хирургия</span>
-                                <span>с анестезией</span>
-                            </div>
-                            <h3 class="font-display font-semibold text-lg text-clinic-slate">Удаление зуба / зуба мудрости</h3>
-                            <p class="text-sm text-clinic-muted mt-2 leading-relaxed">
-                                Аккуратное удаление простого или сложного зуба мудрости с местной анестезией и рекомендациями по восстановлению.
-                            </p>
-                        </div>
-                        <div class="pt-5 mt-6 border-t border-clinic-border flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-clinic-muted block">Стоимость</span>
-                                <span class="font-display font-bold text-lg text-clinic-slate">от 3 500 ₽</span>
-                            </div>
-                            <button onclick="startChatBooking('Удаление зуба (от 3 500 ₽ / сложное от 7 000 ₽)')" class="px-4 py-2 rounded-xl bg-clinic-tealLight hover:bg-clinic-teal hover:text-white text-clinic-slate text-sm font-medium transition-colors">
-                                Записаться
-                            </button>
-                        </div>
-                    </div>
+                    </aside>
                 </div>
             </div>
         </section>
@@ -478,7 +591,6 @@
         <section id="dms" class="dms-tint py-14 sm:py-20 border-y border-clinic-border">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center reveal">
                 <div class="lg:col-span-7 space-y-4">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-clinic-teal">Удобная оплата</span>
                     <h2 class="font-display font-bold text-2xl sm:text-3xl text-clinic-slate">
                         Лечение по полису ДМС и рассрочка 0% без переплат
                     </h2>
@@ -669,17 +781,17 @@
                     <div class="space-y-2">
                         <div class="font-semibold text-white">Правовая информация</div>
                         <ul class="space-y-1.5 text-slate-400">
-                            <li><button onclick="openLegalModal('privacy')" class="hover:text-white text-left">Политика обработки ПДн</button></li>
-                            <li><button onclick="openLegalModal('consent')" class="hover:text-white text-left">Согласие на обработку данных</button></li>
-                            <li><button onclick="openLegalModal('cookies')" class="hover:text-white text-left">Политика cookies</button></li>
-                            <li><button onclick="openLegalModal('terms')" class="hover:text-white text-left">Пользовательское соглашение</button></li>
+                            <li><button type="button" onclick="openLegalModal('privacy')" class="hover:text-white text-left">Политика обработки ПДн</button></li>
+                            <li><button type="button" onclick="openLegalModal('consent')" class="hover:text-white text-left">Согласие на обработку данных</button></li>
+                            <li><button type="button" onclick="openLegalModal('cookies')" class="hover:text-white text-left">Политика cookies</button></li>
+                            <li><button type="button" onclick="openLegalModal('terms')" class="hover:text-white text-left">Пользовательское соглашение</button></li>
                         </ul>
                     </div>
                     <div class="space-y-2">
                         <div class="font-semibold text-white">Интеграции</div>
                         <ul class="space-y-1.5 text-slate-400">
-                            <li><button onclick="openChatWidget()" class="hover:text-white text-left">Онлайн-чат (n8n)</button></li>
-                            <li><button onclick="openDemoSettings()" class="hover:text-white text-left">Настроить n8n Webhook</button></li>
+                            <li><button type="button" onclick="openChatWidget()" class="hover:text-white text-left">Онлайн-чат (n8n)</button></li>
+                            <li><button type="button" onclick="openDemoSettings()" class="hover:text-white text-left">Настроить n8n Webhook</button></li>
                         </ul>
                     </div>
                 </div>
@@ -711,10 +823,10 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1">
-                    <button onclick="openDemoSettings()" class="p-2 rounded-xl hover:bg-white/10 text-teal-100 hover:text-white transition-colors" title="Настроить интеграцию n8n">
+                    <button type="button" onclick="openDemoSettings()" class="p-2 rounded-xl hover:bg-white/10 text-teal-100 hover:text-white transition-colors" title="Настроить интеграцию n8n">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     </button>
-                    <button onclick="toggleChatWidget()" class="p-2 rounded-xl hover:bg-white/10 text-white transition-colors" aria-label="Закрыть чат">
+                    <button type="button" onclick="toggleChatWidget()" class="p-2 rounded-xl hover:bg-white/10 text-white transition-colors" aria-label="Закрыть чат">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
@@ -737,7 +849,7 @@
             </form>
         </div>
 
-        <button id="chat-launcher" onclick="toggleChatWidget()" class="group flex items-center gap-2.5 bg-clinic-teal hover:bg-clinic-tealDark text-white pl-4 pr-4 sm:pr-5 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all">
+        <button id="chat-launcher" type="button" onclick="toggleChatWidget()" class="group flex items-center gap-2.5 bg-clinic-teal hover:bg-clinic-tealDark text-white pl-4 pr-4 sm:pr-5 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all">
             <div class="relative flex items-center justify-center">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                 <span id="launcher-status-dot" class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-clinic-teal"></span>
@@ -749,7 +861,7 @@
     <!-- МОДАЛЬНОЕ ОКНО НАСТРОЙКИ N8N -->
     <div id="n8n-settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
         <div class="bg-clinic-surface rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-clinic-border relative">
-            <button onclick="closeDemoSettings()" class="absolute top-5 right-5 p-2 rounded-xl text-clinic-muted hover:bg-clinic-bg">
+            <button type="button" onclick="closeDemoSettings()" class="absolute top-5 right-5 p-2 rounded-xl text-clinic-muted hover:bg-clinic-bg">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
 
@@ -765,10 +877,10 @@
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-2">
-                    <button onclick="resetN8nWebhook()" class="px-4 py-2.5 rounded-xl text-xs font-medium text-clinic-muted hover:bg-clinic-bg">
+                    <button type="button" onclick="resetN8nWebhook()" class="px-4 py-2.5 rounded-xl text-xs font-medium text-clinic-muted hover:bg-clinic-bg">
                         Отключить n8n
                     </button>
-                    <button onclick="saveN8nWebhook()" class="px-5 py-2.5 rounded-xl bg-clinic-teal text-white text-xs font-medium hover:bg-clinic-tealDark">
+                    <button type="button" onclick="saveN8nWebhook()" class="px-5 py-2.5 rounded-xl bg-clinic-teal text-white text-xs font-medium hover:bg-clinic-tealDark">
                         Сохранить и применить
                     </button>
                 </div>
@@ -779,7 +891,7 @@
     <!-- МОДАЛЬНОЕ ОКНО ЮРИДИЧЕСКОЙ ИНФОРМАЦИИ -->
     <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
         <div class="bg-clinic-surface rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-clinic-border relative">
-            <button onclick="closeLegalModal()" class="sticky top-0 float-right p-2 rounded-xl text-clinic-muted bg-clinic-surface hover:bg-clinic-bg">
+            <button type="button" onclick="closeLegalModal()" class="sticky top-0 float-right p-2 rounded-xl text-clinic-muted bg-clinic-surface hover:bg-clinic-bg">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
             <h3 id="legal-modal-title" class="font-display font-bold text-xl text-clinic-slate pr-10"></h3>
@@ -810,10 +922,10 @@
                     Используем технические cookies для работы сайта. Подробнее — в <button type="button" onclick="openLegalModal('cookies')" class="underline text-clinic-teal">политике cookies</button>.
                 </p>
                 <div class="flex items-center gap-2 mt-3">
-                    <button onclick="acceptCookies('all')" class="px-3.5 py-2 rounded-xl bg-clinic-teal hover:bg-clinic-tealDark text-white text-xs font-medium transition-colors">
+                    <button type="button" onclick="acceptCookies('all')" class="px-3.5 py-2 rounded-xl bg-clinic-teal hover:bg-clinic-tealDark text-white text-xs font-medium transition-colors">
                         Принять
                     </button>
-                    <button onclick="acceptCookies('essential')" class="px-3 py-2 rounded-xl text-clinic-muted hover:text-clinic-slate hover:bg-clinic-bg text-xs font-medium transition-colors">
+                    <button type="button" onclick="acceptCookies('essential')" class="px-3.5 py-2 rounded-xl text-clinic-muted hover:text-clinic-slate hover:bg-clinic-bg text-xs font-medium transition-colors">
                         Только необходимые
                     </button>
                 </div>
@@ -860,6 +972,7 @@
             revealElements.forEach(el => observer.observe(el));
             updateChatModeBadge();
             initCookieBanner();
+            initServiceTabsAndPreview();
         });
 
         function initCookieBanner() {
@@ -883,24 +996,58 @@
             document.getElementById('mobile-menu').classList.toggle('hidden');
         });
 
-        const tabButtons = document.querySelectorAll('.tab-btn');
-        const serviceCards = document.querySelectorAll('.service-card');
+        function selectServicePreview(el) {
+            if (!el) return;
+            document.querySelectorAll('#services-grid .service-card').forEach(row => {
+                row.classList.remove('bg-white/70', 'ring-1', 'ring-clinic-teal/20');
+            });
+            el.classList.add('bg-white/70', 'ring-1', 'ring-clinic-teal/20');
 
-        tabButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                tabButtons.forEach(b => {
-                    b.classList.remove('bg-clinic-teal', 'text-white');
-                    b.classList.add('bg-clinic-surface', 'text-clinic-slate', 'border', 'border-clinic-border');
-                });
-                btn.classList.add('bg-clinic-teal', 'text-white');
-                btn.classList.remove('bg-clinic-surface', 'text-clinic-slate', 'border', 'border-clinic-border');
+            const idx = document.getElementById('preview-index');
+            const tag = document.getElementById('preview-tag');
+            const title = document.getElementById('preview-title');
+            const desc = document.getElementById('preview-desc');
+            const price = document.getElementById('preview-price');
+            const cta = document.getElementById('preview-cta');
 
-                const category = btn.getAttribute('data-category');
-                serviceCards.forEach(card => {
-                    card.style.display = (category === 'all' || card.getAttribute('data-cat') === category) ? 'flex' : 'none';
+            if (idx) idx.textContent = `№ ${el.dataset.index || '01'}`;
+            if (tag) tag.textContent = el.dataset.tag || '';
+            if (title) title.textContent = el.dataset.title || '';
+            if (desc) desc.textContent = el.dataset.desc || '';
+            if (price) price.textContent = el.dataset.price || '';
+            if (cta) {
+                const bookingText = el.dataset.booking || el.dataset.title || '';
+                cta.onclick = () => startChatBooking(bookingText);
+            }
+        }
+
+        function initServiceTabsAndPreview() {
+            const tabButtons = document.querySelectorAll('#service-tabs .tab-btn');
+            const serviceCards = document.querySelectorAll('#services-grid .service-card');
+
+            const firstCard = serviceCards[0];
+            if (firstCard) selectServicePreview(firstCard);
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabButtons.forEach(b => {
+                        b.classList.remove('text-clinic-teal', 'font-semibold', 'border-clinic-teal');
+                        b.classList.add('text-clinic-muted', 'font-medium', 'border-transparent');
+                    });
+                    btn.classList.remove('text-clinic-muted', 'font-medium', 'border-transparent');
+                    btn.classList.add('text-clinic-teal', 'font-semibold', 'border-clinic-teal');
+
+                    const category = btn.getAttribute('data-category');
+                    let firstVisible = null;
+                    serviceCards.forEach(card => {
+                        const show = category === 'all' || card.getAttribute('data-cat') === category;
+                        card.style.display = show ? '' : 'none';
+                        if (show && !firstVisible) firstVisible = card;
+                    });
+                    if (firstVisible) selectServicePreview(firstVisible);
                 });
             });
-        });
+        }
 
         function isValidWebhookUrl(url) {
             if (!url) return false;
@@ -1003,7 +1150,6 @@
             container.scrollTop = container.scrollHeight;
         }
 
-        // Безопасный рендер ответа модели: без сырого innerHTML, с переносами и **жирным** текстом
         function renderSafeRichText(target, rawText) {
             target.textContent = '';
             const text = String(rawText ?? '');
@@ -1066,10 +1212,13 @@
             }
 
             showTypingIndicator();
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
             try {
                 const response = await fetch(N8N_CONFIG.webhookUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
+                    signal: controller.signal,
                     body: JSON.stringify({
                         requestId: makeRequestId(),
                         sessionId: N8N_CONFIG.sessionId,
@@ -1105,15 +1254,20 @@
                 N8N_CONFIG.online = false;
                 updateChatModeBadge();
                 addBotMessage('Не удалось подключиться к n8n. Чтобы не выдавать некорректные ответы, бот не отвечает. Позвоните **+7 (495) 123-45-67** или отправьте заявку в форме.');
+            } finally {
+                clearTimeout(timeoutId);
             }
         }
 
         async function sendLeadToN8n(payload) {
             if (!isValidWebhookUrl(N8N_CONFIG.webhookUrl)) return;
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 10000);
             try {
                 await fetch(N8N_CONFIG.webhookUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
+                    signal: controller.signal,
                     body: JSON.stringify({
                         event: 'new_lead',
                         requestId: makeRequestId(),
@@ -1124,6 +1278,8 @@
                 });
             } catch (e) {
                 console.warn('Не удалось отправить лид в n8n:', e);
+            } finally {
+                clearTimeout(timeoutId);
             }
         }
 
@@ -1187,71 +1343,69 @@
         }
 
         const LEGAL_DOCS = {
-           privacy: {
-    title: 'Политика обработки персональных данных',
-    body: `
-        <p><strong>1. Общие положения</strong><br>
-        Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» (далее — Закон о персональных данных) и определяет порядок обработки персональных данных и меры по обеспечению безопасности персональных данных, предпринимаемые кликой «ДентаПлюс» (демо-реквизиты: замените на фактическое наименование юридического лица, ИНН/ОГРН и регистрационный номер в реестре операторов РКН перед запуском).</p>
-        <p>1.1. Оператор ставит своей важнейшей целью и условием осуществления своей деятельности соблюдение прав и свобод человека и гражданина при обработке его персональных данных, в том числе защиты прав на неприкосновенность частной жизни, личную и семейную тайну.</p>
-        <p>1.2. Настоящая политика Оператора в отношении обработки персональных данных (далее — Политика) применяется ко всей информации, которую Оператор может получить о посетителях веб-сайта <strong>stoma-demo.ru</strong>.</p>
+            privacy: {
+                title: 'Политика обработки персональных данных',
+                body: `
+                    <p><strong>1. Общие положения</strong><br>
+                    Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» (далее — Закон о персональных данных) и определяет порядок обработки персональных данных и меры по обеспечению безопасности персональных данных, предпринимаемые клиникой «ДентаПлюс» (демо-реквизиты: замените на фактическое наименование юридического лица, ИНН/ОГРН и регистрационный номер в реестре операторов РКН перед запуском).</p>
+                    <p>1.1. Оператор ставит своей важнейшей целью и условием осуществления своей деятельности соблюдение прав и свобод человека и гражданина при обработке его персональных данных, в том числе защиты прав на неприкосновенность частной жизни, личную и семейную тайну.</p>
+                    <p>1.2. Настоящая политика Оператора в отношении обработки персональных данных (далее — Политика) применяется ко всей информации, которую Оператор может получить о посетителях веб-сайта <strong>stoma-demo.ru</strong>.</p>
 
-        <p><strong>2. Основные понятия, используемые в Политике</strong><br>
-        2.1. Автоматизированная обработка персональных данных — обработка персональных данных с помощью средств вычислительной техники.<br>
-        2.2. Блокирование персональных данных — временное прекращение обработки персональных данных (за исключением случаев, если обработка необходима для уточнения персональных данных).<br>
-        2.3. Веб-сайт — совокупность графических и информационных материалов, а также программ для ЭВМ и баз данных, обеспечивающих их доступность в сети Интернет по сетевому адресу <strong>stoma-demo.ru</strong>.<br>
-        2.4. Информационная система персональных данных — совокупность содержащихся в базах данных персональных данных и обеспечивающих их обработку информационных технологий и технических средств.<br>
-        2.5. Обезличивание персональных данных — действия, в результате которых невозможно определить без использования дополнительной информации принадлежность персональных данных конкретному Пользователю или иному субъекту персональных данных.<br>
-        2.6. Обработка персональных данных — любое действие (операция) или совокупность действий (операций), совершаемых с использованием средств автоматизации или без использования таких средств с персональными данными, включая сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (распространение, предоставление, доступ), обезличивание, блокирование, удаление, уничтожение персональных данных.<br>
-        2.7. Оператор — государственный орган, муниципальный орган, юридическое или физическое лицо, самостоятельно или совместно с другими лицами организующие и/или осуществляющие обработку персональных данных, а также определяющие цели обработки персональных данных, состав персональных данных, подлежащих обработке, действия (операции), совершаемые с персональными данными.<br>
-        2.8. Персональные данные — любая информация, относящаяся прямо или косвенно к определённому или определяемому Пользователю веб-сайта <strong>stoma-demo.ru</strong>.<br>
-        2.9. Персональные данные, разрешённые субъектом персональных данных для распространения, — персональные данные, доступ неограниченного круга лиц к которым предоставлен субъектом персональных данных путём дачи согласия на обработку персональных данных, разрешённых субъектом персональных данных для распространения в порядке, предусмотренном Законом о персональных данных.<br>
-        2.10. Пользователь — любой посетитель веб-сайта <strong>stoma-demo.ru</strong>.<br>
-        2.11. Предоставление персональных данных — действия, направленные на раскрытие персональных данных определённому лицу или определённому кругу лиц.<br>
-        2.12. Распространение персональных данных — любые действия, направленные на раскрытие персональных данных неопределённому кругу лиц или на ознакомление с персональными данными неограниченного круга лиц.<br>
-        2.13. Трансграничная передача персональных данных — передача персональных данных на территорию иностранного государства органу власти иностранного государства, иностранному физическому или иностранному юридическому лицу.<br>
-        2.14. Уничтожение персональных данных — любые действия, в результате которых персональные данные уничтожаются безвозвратно с невозможностью дальнейшего восстановления содержания персональных данных в информационной системе персональных данных и/или уничтожаются материальные носители персональных данных.</p>
+                    <p><strong>2. Основные понятия, используемые в Политике</strong><br>
+                    2.1. Автоматизированная обработка персональных данных — обработка персональных данных с помощью средств вычислительной техники.<br>
+                    2.2. Блокирование персональных данных — временное прекращение обработки персональных данных (за исключением случаев, если обработка необходима для уточнения персональных данных).<br>
+                    2.3. Веб-сайт — совокупность графических и информационных материалов, а также программ для ЭВМ и баз данных, обеспечивающих их доступность в сети Интернет по сетевому адресу <strong>stoma-demo.ru</strong>.<br>
+                    2.4. Информационная система персональных данных — совокупность содержащихся в базах данных персональных данных и обеспечивающих их обработку информационных технологий и технических средств.<br>
+                    2.5. Обезличивание персональных данных — действия, в результате которых невозможно определить без использования дополнительной информации принадлежность персональных данных конкретному Пользователю или иному субъекту персональных данных.<br>
+                    2.6. Обработка персональных данных — любое действие (операция) или совокупность действий (операций), совершаемых с использованием средств автоматизации или без использования таких средств с персональными данными, включая сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (распространение, предоставление, доступ), обезличивание, блокирование, удаление, уничтожение персональных данных.<br>
+                    2.7. Оператор — государственный орган, муниципальный орган, юридическое или физическое лицо, самостоятельно или совместно с другими лицами организующие и/или осуществляющие обработку персональных данных, а также определяющие цели обработки персональных данных, состав персональных данных, подлежащих обработке, действия (операции), совершаемые с персональными данными.<br>
+                    2.8. Персональные данные — любая информация, относящаяся прямо или косвенно к определённому или определяемому Пользователю веб-сайта <strong>stoma-demo.ru</strong>.<br>
+                    2.9. Персональные данные, разрешённые субъектом персональных данных для распространения, — персональные данные, доступ неограниченного круга лиц к которым предоставлен субъектом персональных данных путём дачи согласия на обработку персональных данных, разрешённых субъектом персональных данных для распространения в порядке, предусмотренном Законом о персональных данных.<br>
+                    2.10. Пользователь — любой посетитель веб-сайта <strong>stoma-demo.ru</strong>.<br>
+                    2.11. Предоставление персональных данных — действия, направленные на раскрытие персональных данных определённому лицу или определённому кругу лиц.<br>
+                    2.12. Распространение персональных данных — любые действия, направленные на раскрытие персональных данных неопределённому кругу лиц или на ознакомление с персональными данными неограниченного круга лиц.<br>
+                    2.13. Трансграничная передача персональных данных — передача персональных данных на территорию иностранного государства органу власти иностранного государства, иностранному физическому или иностранному юридическому лицу.<br>
+                    2.14. Уничтожение персональных данных — любые действия, в результате которых персональные данные уничтожаются безвозвратно с невозможностью дальнейшего восстановления содержания персональных данных в информационной системе персональных данных и/или уничтожаются материальные носители персональных данных.</p>
 
-        <p><strong>3. Основные права и обязанности Оператора</strong><br>
-        3.1. Оператор имеет право получать от субъекта персональных данных достоверные информацию и/или документы; при отзыве согласия продолжить обработку при наличии оснований по Закону о персональных данных; самостоятельно определять состав и перечень мер защиты.<br>
-        3.2. Оператор обязан предоставлять сведения по запросу субъекта, организовывать обработку по закону, отвечать на обращения, сообщать в уполномоченный орган запрашиваемую информацию в установленные сроки, публиковать Политику, обеспечивать защиту данных и прекращать обработку при наличии оснований.</p>
+                    <p><strong>3. Основные права и обязанности Оператора</strong><br>
+                    3.1. Оператор имеет право получать от субъекта персональных данных достоверные информацию и/или документы; при отзыве согласия продолжить обработку при наличии оснований по Закону о персональных данных; самостоятельно определять состав и перечень мер защиты.<br>
+                    3.2. Оператор обязан предоставлять сведения по запросу субъекта, организовывать обработку по закону, отвечать на обращения, сообщать в уполномоченный орган запрашиваемую информацию в установленные сроки, публиковать Политику, обеспечивать защиту данных и прекращать обработку при наличии оснований.</p>
 
-        <p><strong>4. Основные права и обязанности субъектов персональных данных</strong><br>
-        4.1. Субъекты персональных данных имеют право на получение сведений об обработке, уточнение/блокирование/уничтожение данных, предварительное согласие на маркетинг, отзыв согласия и обжалование действий Оператора.<br>
-        4.2. Субъекты персональных данных обязаны предоставлять достоверные данные и сообщать об их обновлении.<br>
-        4.3. Лица, передавшие недостоверные сведения о себе или о третьих лицах без их согласия, несут ответственность в соответствии с законодательством РФ.</p>
+                    <p><strong>4. Основные права и обязанности субъектов персональных данных</strong><br>
+                    4.1. Субъекты персональных данных имеют право на получение сведений об обработке, уточнение/блокирование/уничтожение данных, предварительное согласие на маркетинг, отзыв согласия и обжалование действий Оператора.<br>
+                    4.2. Субъекты персональных данных обязаны предоставлять достоверные данные и сообщать об их обновлении.<br>
+                    4.3. Лица, передавшие недостоверные сведения о себе или о третьих лицах без их согласия, несут ответственность в соответствии с законодательством РФ.</p>
 
-        <p><strong>5. Принципы обработки персональных данных</strong><br>
-        Обработка осуществляется на законной и справедливой основе, ограничивается заранее определёнными целями, исключает избыточность данных и объединение несовместимых баз, обеспечивает точность и актуальность сведений. Хранение ведётся не дольше, чем требуют цели обработки или закон/договор.</p>
+                    <p><strong>5. Принципы обработки персональных данных</strong><br>
+                    Обработка осуществляется на законной и справедливой основе, ограничивается заранее определёнными целями, исключает избыточность данных и объединение несовместимых баз, обеспечивает точность и актуальность сведений. Хранение ведётся не дольше, чем требуют цели обработки или закон/договор.</p>
 
-        <p><strong>6. Цели обработки персональных данных</strong><br>
-        <strong>Цели:</strong> идентификация и запись на приём, предоставление услуг, связь и обработка заявок (в том числе по ДМС и через онлайн-чат), аналитика на основе обезличенных данных.<br>
-        <strong>Данные:</strong> имя, номера телефонов, название страховой компании, выбранная услуга, текст обращения, идентификатор сессии и технические данные.<br>
-        <strong>Правовые основания:</strong> Федеральный закон от 27.07.2006 № 152-ФЗ «О персональных данных».<br>
-        <strong>Действия:</strong> сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача (в предусмотренных случаях), обезличивание, блокирование, удаление и уничтожение.</p>
+                    <p><strong>6. Цели обработки персональных данных</strong><br>
+                    <strong>Цели:</strong> идентификация и запись на приём, предоставление услуг, связь и обработка заявок (в том числе по ДМС и через онлайн-чат), аналитика на основе обезличенных данных.<br>
+                    <strong>Данные:</strong> имя, номера телефонов, название страховой компании, выбранная услуга, текст обращения, идентификатор сессии и технические данные.<br>
+                    <strong>Правовые основания:</strong> Федеральный закон от 27.07.2006 № 152-ФЗ «О персональных данных».<br>
+                    <strong>Действия:</strong> сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача (в предусмотренных случаях), обезличивание, блокирование, удаление и уничтожение.</p>
 
-        <p><strong>7. Условия обработки персональных данных</strong><br>
-        Обработка допускается при наличии согласия субъекта, для исполнения закона или судебного акта, для заключения и исполнения договора, для осуществления прав и законных интересов Оператора или третьих лиц без нарушения прав субъекта, а также в иных случаях, предусмотренных Законом о персональных данных.</p>
+                    <p><strong>7. Условия обработки персональных данных</strong><br>
+                    Обработка допускается при наличии согласия субъекта, для исполнения закона или судебного акта, для заключения и исполнения договора, для осуществления прав и законных интересов Оператора или третьих лиц без нарушения прав субъекта, а также в иных случаях, предусмотренных Законом о персональных данных.</p>
 
-        <p><strong>8. Порядок сбора, хранения, передачи и других видов обработки</strong><br>
-        8.1–8.2. Оператор обеспечивает сохранность данных и не передаёт их третьим лицам без законных оснований либо согласия субъекта.<br>
-        8.3–8.4. Актуализация данных и отзыв согласия направляются на электронную почту <strong>info@dentaplus-demo.ru</strong> (замените на фактический e-mail клиники) с пометкой «Актуализация персональных данных» или «Отзыв согласия на обработку персональных данных».<br>
-        8.5. Информация, собираемая сторонними сервисами и техническими каналами (включая защищённый API <strong>api.stoma-demo.ru</strong>, средства связи и CRM), обрабатывается в соответствии с их политиками и договорами.<br>
-        8.6–8.9. Конфиденциальность и сроки хранения соблюдаются в соответствии с Законом о персональных данных.</p>
+                    <p><strong>8. Порядок сбора, хранения, передачи и других видов обработки</strong><br>
+                    8.1–8.2. Оператор обеспечивает сохранность данных и не передаёт их третьим лицам без законных оснований либо согласия субъекта.<br>
+                    8.3–8.4. Актуализация данных и отзыв согласия направляются на электронную почту <strong>info@dentaplus-demo.ru</strong> (замените на фактический e-mail клиники) с пометкой «Актуализация персональных данных» или «Отзыв согласия на обработку персональных данных».<br>
+                    8.5. Информация, собираемая сторонними сервисами и техническими каналами (включая защищённый API <strong>api.stoma-demo.ru</strong>, средства связи и CRM), обрабатывается в соответствии с их политиками и договорами.<br>
+                    8.6–8.9. Конфиденциальность и сроки хранения соблюдаются в соответствии с Законом о персональных данных.</p>
 
-        <p><strong>9. Перечень действий с персональными данными</strong><br>
-        Оператор осуществляет сбор, запись, систематизацию, накопление, хранение, уточнение, извлечение, использование, передачу, обезличивание, блокирование, удаление и уничтожение, включая автоматизированную обработку с передачей по информационно-телекоммуникационным сетям или без таковой.</p>
+                    <p><strong>9. Перечень действий с персональными данными</strong><br>
+                    Оператор осуществляет сбор, запись, систематизацию, накопление, хранение, уточнение, извлечение, использование, передачу, обезличивание, блокирование, удаление и уничтожение, включая автоматизированную обработку с передачей по информационно-телекоммуникационным сетям или без таковой.</p>
 
-        <p><strong>10. Трансграничная передача персональных данных</strong><br>
-        До начала трансграничной передачи персональных данных Оператор выполняет требования статьи 12 Закона о персональных данных, включая уведомление уполномоченного органа и проверку условий защиты в стране получателя (если такая передача фактически применяется).</p>
+                    <p><strong>10. Трансграничная передача персональных данных</strong><br>
+                    До начала трансграничной передачи персональных данных Оператор выполняет требования статьи 12 Закона о персональных данных, включая уведомление уполномоченного органа и проверку условий защиты в стране получателя (если такая передача фактически применяется).</p>
 
-        <p><strong>11. Конфиденциальность персональных данных</strong><br>
-        Оператор и иные лица, получившие доступ к персональным данным, обязаны не раскрывать третьим лицам и не распространять персональные данные без согласия субъекта, если иное не предусмотрено федеральным законом.</p>
+                    <p><strong>11. Конфиденциальность персональных данных</strong><br>
+                    Оператор и иные лица, получившие доступ к персональным данным, обязаны не раскрывать третьим лицам и не распространять персональные данные без согласия субъекта, если иное не предусмотрено федеральным законом.</p>
 
-        <p><strong>12. Заключительные положения</strong><br>
-        12.1. Разъяснения по вопросам обработки персональных данных можно получить по электронной почте <strong>info@dentaplus-demo.ru</strong>.<br>
-        12.2. Актуальная редакция Политики размещается на сайте и действует бессрочно до замены её новой версией.</p>
-    `
-}
+                    <p><strong>12. Заключительные положения</strong><br>
+                    12.1. Разъяснения по вопросам обработки персональных данных можно получить по электронной почте <strong>info@dentaplus-demo.ru</strong>.<br>
+                    12.2. Актуальная редакция Политики размещается на сайте и действует бессрочно до замены её новой версией.</p>
                 `
             },
             consent: {
